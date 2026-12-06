@@ -31,13 +31,31 @@ const matches = (entry, text) => {
 
 const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
-// Each line is its own unit, so a heading or a list item without a full stop does not join the next line. Code fences are skipped.
+// Prose for profile rules: code is not prose. Closed fenced blocks and inline code spans are removed; an unclosed fence is kept as text.
+const FENCE = /^\s*(?:```|~~~)/;
+const prose = (text) => {
+  const lines = text.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').split(/\r?\n/);
+  const fences = lines.flatMap((line, i) => (FENCE.test(line) ? [i] : []));
+  if (fences.length % 2) fences.pop();
+  const skip = new Set();
+  for (let k = 0; k < fences.length; k += 2) for (let i = fences[k]; i <= fences[k + 1]; i += 1) skip.add(i);
+  return lines.map((line, i) => (skip.has(i) ? '' : line.replace(/`[^`\n]*`/g, ' '))).join('\n');
+};
+
+// Sentences of a document. A paragraph's wrapped lines join into one unit. A heading or a list item starts its own unit,
+// so one without a full stop does not join the next line. Indented code and table rows are not sentences.
+const ABBREVIATION = /\b(?:e\.g|i\.e|etc|vs|cf)\./gi;
 const longestSentence = (text) => {
-  let longest = 0, fenced = false;
-  for (const line of text.normalize('NFKC').split(/\r?\n/)) {
-    if (/^\s*(?:```|~~~)/.test(line)) { fenced = !fenced; continue; }
-    if (fenced) continue;
-    for (const sentence of line.split(/(?<=[.!?])\s+/)) longest = Math.max(longest, sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length);
+  const units = [];
+  let current = null;
+  for (const line of prose(text).split('\n')) {
+    if (!line.trim() || /^(?: {4}|\t)/.test(line) || /^\s*\|/.test(line)) { current = null; continue; }
+    if (/^\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s)/.test(line) || current === null) { current = [line]; units.push(current); } else current.push(line);
+  }
+  let longest = 0;
+  for (const unit of units) {
+    const joined = unit.join(' ').replace(ABBREVIATION, (m) => m.replaceAll('.', ''));
+    for (const sentence of joined.split(/(?<=[.!?]["')\]]*)\s+/)) longest = Math.max(longest, sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length);
   }
   return longest;
 };
@@ -58,10 +76,14 @@ export function lintDraft(text, context = {}) {
     const profile = PROFILES.get(context.profile);
     if (!profile) failures.push({ id: 'contract.unknown-profile', severity: 'block', message: `Unknown profile: ${context.profile}` });
     else {
-      const lines = normalize(text);
+      // Profile rules see prose only. Most rules match whitespace-collapsed text, so a phrase split over two lines still matches.
+      // A rule with "match_on": "lines" matches text that keeps its line breaks, so ^ and $ with the m flag mean a line.
+      const body = prose(text);
+      const collapsed = normalize(body);
+      const byLine = body.split('\n').map((line) => line.replace(/[ \t]+/g, ' ').trim()).join('\n');
       // Count the post as LinkedIn shows it: line breaks and spaces count, so do not use the collapsed text.
       const length = [...text.normalize('NFKC').trim()].length;
-      for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
+      for (const entry of profile.banned) if (matches(entry, entry.match_on === 'lines' ? byLine : collapsed)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
       const max = profile.length?.post_characters_max;
       if (max && length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${length} characters; the limit is ${max}. Cut it or use the article form.` });
       const wordsMax = profile.length?.sentence_words_max;

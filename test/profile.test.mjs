@@ -175,12 +175,13 @@ test('authorization claims are blocked, but factual business events pass', () =>
   ]) assert.ok(lintDraft(text).failures.some((f) => f.id === 'boundary.authorization-claim'), text);
 });
 
-test('a closing question followed by hashtags or a link on the same line is still a closing question', () => {
+test('a closing question followed by hashtags or a link is still a closing question', () => {
   const body = 'A team spent two weeks on a dashboard that four people opened.\n\nThe usage log had the answer the whole time.';
   for (const tail of ['\n\nWhat would you do? #Leadership', '\n\nWhat would you do? #Leadership #AI', '\n\nWhat would you do?\n#Leadership', '\n\nWhat would you do? https://example.com/x #AI']) {
     const ids = lintDraft(body + tail, { profile: 'linkedin' }).failures.map((f) => f.id);
     assert.ok(ids.includes('linkedin.closing-question'), `${JSON.stringify(tail)}: ${ids}`);
   }
+  for (const tail of ['\n\nRead it: https://www.linkedin.com/share?url=https://example.com/post', '\n\nRead it: https://l.co/r?u=https://example.com/post #metering']) assert.equal(lintDraft(body + tail, { profile: 'linkedin' }).failures.some((f) => f.id === 'linkedin.closing-question'), false, `a ? inside a URL is not a question: ${tail}`);
   const r = lintDraft(`${body}\n\nHe asked why. #notaquestion`, { profile: 'linkedin' });
   assert.equal(r.failures.some((f) => f.id === 'linkedin.closing-question'), false, 'a hashtag alone is not a question');
 });

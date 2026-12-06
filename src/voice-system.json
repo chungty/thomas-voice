@@ -3247,7 +3247,7 @@
         },
         {
           "id": "linkedin.closing-question",
-          "pattern": "\\?[\"')\\]]*\\s*(?:(?:\\S*https?://\\S+|#[A-Za-z][\\w-]*)\\s*)*$",
+          "pattern": "(?<!https?://\\S*)\\?[\"')\\]]*\\s*(?:(?:\\S*https?://\\S+|#[A-Za-z][\\w-]*)\\s*)*$",
           "flags": "",
           "message": "End on the observation, not a question for the comments."
         },
@@ -3465,16 +3465,20 @@
           "message": "Name and cite the study, or remove the claim.",
           "sources": [
             "blog-publish-checks"
+          ],
+          "allow": [
+            "\\b(?:some research|various studies|studies (?:show|suggest)|research (?:shows|suggests)|experts (?:say|agree))\\b[^.!?]*(?:https?://|\\([^)]*\\d{4}[^)]*\\))"
           ]
         },
         {
           "id": "blog.team-byline",
-          "pattern": "\\bby the [\\w -]{0,40}team\\b",
-          "flags": "i",
+          "pattern": "^(?:by|written by) the [\\w -]{0,40}team$",
+          "flags": "im",
           "message": "Name the author; a team is not a byline.",
           "sources": [
             "technical-blog-recipe"
-          ]
+          ],
+          "match_on": "lines"
         }
       ],
       "decisions": [
@@ -3560,7 +3564,7 @@
           ]
         },
         {
-          "rule": "say plainly what went wrong; when the writer caused it, say so and apologize directly",
+          "rule": "say plainly what went wrong, and apologize directly in the first person, not with formal notice wording",
           "sources": [
             "team-voice-registers"
           ]
@@ -3575,12 +3579,6 @@
           "rule": "use plain text for a thread reply, a question, or a single fact",
           "sources": [
             "number-message-rule"
-          ]
-        },
-        {
-          "rule": "tag only the people who must act, and say what each one must do",
-          "sources": [
-            "team-voice-registers"
           ]
         }
       ],
@@ -3659,12 +3657,12 @@
         },
         {
           "id": "team-voice-registers",
-          "name": "Company voice system: team voice profile, registers section",
-          "role": "Structured team updates, direct apology, honest status. Only broad drafting preferences are used here."
+          "name": "Company voice system: team voice profile, team-update and company-communication registers",
+          "role": "Structured team updates that say what went wrong; a direct first-person apology instead of formal notice wording. Only broad drafting preferences are used here."
         },
         {
           "id": "number-message-rule",
-          "name": "Thomas's agent instructions: messages that report numbers",
+          "name": "Owner rule: messages that report numbers",
           "role": "Headline number, chart or table, at most three short sentences with source links."
         },
         {
@@ -3682,7 +3680,7 @@
       "id": "customer",
       "name": "Customer",
       "status": "active",
-      "job": "Help a customer's operator, and the person who approves the spend, decide with their problem first and specific numbers.",
+      "job": "Help a customer's operator, and the person who approves the spend, decide with their problem first and specific numbers. Use it for text addressed to a customer.",
       "context": {
         "medium": "written",
         "delivery": "asynchronous",
@@ -3701,7 +3699,7 @@
           ]
         },
         {
-          "rule": "use specific numbers with a period and a scope, such as \"37% less unplanned downtime over 6 months\", not \"significantly improved\"",
+          "rule": "use specific numbers with a period and a scope, such as \"N% fewer outages over six months\", not \"significantly improved\"",
           "sources": [
             "case-study-recipe"
           ]
@@ -3763,7 +3761,7 @@
           ]
         },
         {
-          "rule": "naming another customer or partner that has not approved it; describe it by category",
+          "rule": "naming another customer or partner in text a customer reads; describe it by category",
           "sources": [
             "collateral-confidentiality"
           ]
@@ -3796,7 +3794,7 @@
         },
         {
           "id": "customer.roadmap-status",
-          "pattern": "\\b[Gg]enerally [Aa]vailable\\b|\\b(?:goes|went|going|reach(?:es)?) GA\\b|\\bGA (?:in|target|date|release)\\b",
+          "pattern": "\\b[Gg]enerally [Aa]vailable\\b|\\b(?:goes|went|going|reach(?:es|ed)?|is(?: now)?|now) GA\\b|\\bGA (?:in|target|date|release)\\b",
           "flags": "",
           "message": "Give the real product status, not a roadmap label.",
           "sources": [
@@ -3838,7 +3836,7 @@
             "product-page-recipe",
             "collateral-confidentiality"
           ],
-          "decision": "When the text is company collateral, the company recipe sets the voice mix and the genre guide sets the form. This profile adds the Thomas core and the diction rules on top; it does not replace the recipe."
+          "decision": "When the text is company collateral, the company recipe sets the voice mix and the genre guide sets the form. This profile adds the Thomas core and the diction rules to text addressed to a customer. A case study that discusses other customers is not addressed to them, so it keeps the company recipe and is not linted with this profile."
         },
         {
           "topic": "customer-voice",
@@ -3945,7 +3943,7 @@
           ]
         },
         {
-          "rule": "end each factual sentence with its source citation",
+          "rule": "in a pre-read or review document, end each factual sentence with its source citation",
           "sources": [
             "citation-rules"
           ]
@@ -4008,9 +4006,9 @@
         },
         {
           "id": "internal-docs.minimizer",
-          "pattern": "\\b(?:simply|just|easy|easily|obviously)\\b",
+          "pattern": "\\b(?:simply|obviously)\\b|\\bjust (?:run|use|add|set|click|open|call|install|rerun|restart|change|update|copy|paste|delete|remove|edit|type|merge|push|deploy|do|ask|check)\\b|\\b(?:it(?:'s| is)|that(?:'s| is)|this is) (?:easy|simple|obvious)\\b|\\b(?:can|could) easily\\b",
           "flags": "i",
-          "message": "Remove the word, or say what makes the task small.",
+          "message": "Remove the minimizer; say what makes the task small, if anything.",
           "sources": [
             "google-tone"
           ]
@@ -4026,7 +4024,7 @@
         },
         {
           "id": "internal-docs.soft-question",
-          "pattern": "\\b(?:how confident are we|what(?:'s| is) (?:our|the) plan|any thoughts)\\s*\\?",
+          "pattern": "\\b(?:how confident are we|what(?:'s| is) (?:our|the) plan|any thoughts)\\b[^.!?]{0,80}\\?",
           "flags": "i",
           "message": "Ask a pointed question that names the commitment it comes from.",
           "sources": [
@@ -4038,11 +4036,11 @@
         {
           "topic": "origin",
           "sources": [
+            "owner-decision-2026-12-05",
             "google-tone",
-            "ste-structure",
-            "handover-rules"
+            "ste-structure"
           ],
-          "decision": "The Google tone and the Simplified Technical English rules were written for agents that write to Thomas. Thomas chose them for internal documents that he authors too. Rules for chat replies to Thomas stay in his agent instructions."
+          "decision": "The tone and structure rules first applied to prose written for Thomas. The owner decided on 2026-12-05 that internal documents he authors follow them too."
         },
         {
           "topic": "sentence-limit",
@@ -4065,7 +4063,7 @@
             "citation-rules",
             "review-question-rules"
           ],
-          "decision": "The team-update preset stays for a short status message. This profile is for pre-reads, reviews, and reference documents."
+          "decision": "The team-update preset stays for a short status message. This profile is for pre-reads, review documents, and reference documents."
         }
       ],
       "sources": [
@@ -4081,18 +4079,23 @@
         },
         {
           "id": "handover-rules",
-          "name": "Thomas's handover rules",
+          "name": "Owner rules for handover documents",
           "role": "Result for a person first; what is not done under its own heading."
         },
         {
           "id": "citation-rules",
-          "name": "Pre-read source citation skill",
+          "name": "Citation rules for pre-reads",
           "role": "Each factual claim ends with its source citation."
         },
         {
           "id": "review-question-rules",
-          "name": "Leadership review question skill",
+          "name": "Review-question rules",
           "role": "Pointed questions with their paper trail; no soft questions."
+        },
+        {
+          "id": "owner-decision-2026-12-05",
+          "name": "Owner decision, 2026-12-05: internal documents follow the Google tone and the STE structure rules",
+          "role": "Extends the tone and structure rules to internal documents that Thomas authors."
         }
       ],
       "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",

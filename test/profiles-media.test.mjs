@@ -53,9 +53,16 @@ test('blog lint catches bold numbers, vague attribution, and a team byline', () 
     [`${good} Load fell by **12%** overnight.`, 'blog.bold-number'],
     [`Studies show that meters drift. ${good}`, 'blog.vague-attribution'],
     [`Some research suggests this. ${good}`, 'blog.vague-attribution'],
+    [`Experts agree on this. ${good}`, 'blog.vague-attribution'],
+    [`Various studies found drift. ${good}`, 'blog.vague-attribution'],
+    [`Written by the Data Team\n\n${good}`, 'blog.team-byline'],
     [`By the Platform Team\n\n${good}`, 'blog.team-byline'],
   ]) assert.ok(ids(bad, 'blog').includes(id), `${id} expected`);
   assert.equal(ids(`${good} **Note** on method.`, 'blog').includes('blog.bold-number'), false, 'bold without a number is not a bold metric');
+  assert.equal(ids(`${good}\n\n\`\`\`\ndef f(*args, **kwargs): return 2 ** 10\n\`\`\``, 'blog').includes('blog.bold-number'), false, 'code is not prose');
+  assert.equal(ids(`The plan was approved by the team. ${good}`, 'blog').includes('blog.team-byline'), false, 'by the team in a sentence is not a byline');
+  assert.equal(ids(`We tested it by the team room door. ${good}`, 'blog').includes('blog.team-byline'), false);
+  assert.equal(ids(`Research suggests a 3% gain (Smith 2024, https://doi.org/x). ${good}`, 'blog').includes('blog.vague-attribution'), false, 'a cited claim is not vague');
 });
 
 test('customer lint catches internal diction and partnership labels', () => {
@@ -68,6 +75,9 @@ test('customer lint catches internal diction and partnership labels', () => {
     ['The feature is generally available now.', 'customer.roadmap-status'],
     ['We formed a strategic partnership with the vendor.', 'customer.partnership-label'],
     ['Customers typically see a 30% drop in outages.', 'customer.third-person'],
+    ['Customers often get the report on Monday.', 'customer.third-person'],
+    ['We reached GA last week.', 'customer.roadmap-status'],
+    ['The feature is now GA.', 'customer.roadmap-status'],
   ]) assert.ok(ids(bad, 'customer').includes(id), `${id} expected for: ${bad}`);
   assert.equal(ids('The GAP between sites closed.', 'customer').includes('customer.roadmap-status'), false);
 });
@@ -81,12 +91,31 @@ test('internal-docs lint catches tone words, soft questions, and long sentences'
     ['It is worth noting that the job failed.', 'internal-docs.filler'],
     ['The vendor is late. How confident are we?', 'internal-docs.soft-question'],
     ['The vendor is late. Any thoughts?', 'internal-docs.soft-question'],
+    ["What's our plan?", 'internal-docs.soft-question'],
+    ['What is the plan for the migration?', 'internal-docs.soft-question'],
+    ['How confident are we that the backfill finished?', 'internal-docs.soft-question'],
+    ['Just run the backfill again.', 'internal-docs.minimizer'],
+    ['It is easy to set up.', 'internal-docs.minimizer'],
+    ['Obviously the job failed.', 'internal-docs.minimizer'],
   ]) assert.ok(ids(bad, 'internal-docs').includes(id), `${id} expected for: ${bad}`);
+  for (const ok of ['Run the just-in-time compiler.', 'Set the JUST flag in the config.', 'The easy path fails; use the hard path.', 'Run `curl -s https://x.test/?simply=true` to start.']) assert.equal(ids(ok, 'internal-docs').includes('internal-docs.minimizer'), false, ok);
   const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
   assert.ok(ids(`${words(26)}.`, 'internal-docs').includes('internal-docs.sentence-length'), '26 words is too long');
   assert.equal(ids(`${words(25)}.`, 'internal-docs').includes('internal-docs.sentence-length'), false, '25 words is the limit');
-  assert.equal(ids(`${words(20)}\n${words(20)}`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'each line is its own sentence');
+  assert.equal(ids(`${words(20)}\n\n${words(20)}`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'a blank line ends a paragraph');
   assert.equal(ids('```\n' + words(40) + '\n```', 'internal-docs').includes('internal-docs.sentence-length'), false, 'code fences are skipped');
+  assert.equal(ids(`${words(20)}. ${words(20)}.`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'two short sentences on one line pass');
+  assert.ok(ids(`Short one. ${words(26)}.`, 'internal-docs').includes('internal-docs.sentence-length'), 'a long sentence after a short one fails');
+  assert.ok(ids(`${words(14)}\n${words(14)}\n${words(12)} end.`, 'internal-docs').includes('internal-docs.sentence-length'), 'a hard-wrapped sentence is one sentence');
+  assert.equal(ids(`# Heading without stop\n${words(20)}.`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'a heading is its own unit');
+  assert.equal(ids(`- ${words(15)}\n- ${words(15)}`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'list items are their own units');
+  assert.equal(ids(`He said "stop." ${words(20)} end.`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'a closing quote ends a sentence');
+  assert.ok(ids(`Use a tool, e.g. ${words(15)} and i.e. ${words(15)}.`, 'internal-docs').includes('internal-docs.sentence-length'), 'abbreviations do not end a sentence');
+  assert.equal(ids(`Run \`${words(30)}\` now.`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'inline code is not counted');
+  assert.equal(ids(`Text here.\n\n    ${words(30)}`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'indented code is not counted');
+  assert.equal(ids(`| ${words(26).split(' ').join(' | ')} |`, 'internal-docs').includes('internal-docs.sentence-length'), false, 'a table row is not a sentence');
+  assert.ok(ids(`\`\`\`\ncode\n\n${words(30)}.`, 'internal-docs').includes('internal-docs.sentence-length'), 'an unclosed fence does not hide the rest of the document');
+  assert.ok(ids(`Intro.\n\`\`\`\n${words(5)}\n\`\`\`\n${words(26)}.\n\`\`\`\n`, 'internal-docs').includes('internal-docs.sentence-length'), 'an unclosed fence does not hide the text after the last closed fence');
   assert.equal(ids(`${words(26)}.`, 'blog').includes('internal-docs.sentence-length'), false, 'the sentence limit belongs to internal-docs only');
 });
 
