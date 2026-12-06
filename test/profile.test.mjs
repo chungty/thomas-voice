@@ -157,6 +157,8 @@ test('authorization claims are blocked, but factual business events pass', () =>
     'We signed two new partners this quarter.',
     'We committed the fix on Tuesday.',
     'The board approved the budget in June.',
+    'We signed our first utility customer in March.',
+    'We signed a new partner who runs a large data center.',
   ]) {
     const r = lintDraft(text);
     assert.equal(r.failures.some((f) => f.id === 'boundary.authorization-claim'), false, `${text} ${JSON.stringify(r.failures)}`);
@@ -167,5 +169,8 @@ test('authorization claims are blocked, but factual business events pass', () =>
     'Thomas committed to the deadline.',
     'I approve the invoice.',
     'We have authorized the payment.',
+    'We signed a two-year contract with Acme.',
+    'I signed the new lease.',
+    'We signed our new master services agreement.',
   ]) assert.ok(lintDraft(text).failures.some((f) => f.id === 'boundary.authorization-claim'), text);
 });
