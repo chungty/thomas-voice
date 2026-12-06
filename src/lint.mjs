@@ -31,6 +31,17 @@ const matches = (entry, text) => {
 
 const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
+// Each line is its own unit, so a heading or a list item without a full stop does not join the next line. Code fences are skipped.
+const longestSentence = (text) => {
+  let longest = 0, fenced = false;
+  for (const line of text.normalize('NFKC').split(/\r?\n/)) {
+    if (/^\s*(?:```|~~~)/.test(line)) { fenced = !fenced; continue; }
+    if (fenced) continue;
+    for (const sentence of line.split(/(?<=[.!?])\s+/)) longest = Math.max(longest, sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length);
+  }
+  return longest;
+};
+
 export function lintDraft(text, context = {}) {
   if (typeof text !== 'string') return { passed: false, failures: [{ id: 'contract.invalid-draft', severity: 'block', message: 'Draft must be text.' }] };
   const normalized = normalize(text);
@@ -53,6 +64,11 @@ export function lintDraft(text, context = {}) {
       for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
       const max = profile.length?.post_characters_max;
       if (max && length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${length} characters; the limit is ${max}. Cut it or use the article form.` });
+      const wordsMax = profile.length?.sentence_words_max;
+      if (wordsMax) {
+        const longest = longestSentence(text);
+        if (longest > wordsMax) failures.push({ id: `${profile.id}.sentence-length`, severity: 'error', message: `A sentence has ${longest} words; the limit is ${wordsMax}. Split it.` });
+      }
     }
   }
   for (const rawFact of context.requiredFacts || []) {

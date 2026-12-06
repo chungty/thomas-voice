@@ -128,3 +128,17 @@ test('the canonical origin is the production Vercel address', async () => {
   assert.equal(schema.$id, 'https://thomas-voice.vercel.app/machine/schema.json');
   for (const name of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(await readFile(new URL(`dist/${name}`, root), 'utf8'), /voice\.chungty\.dev/);
 });
+
+test('every profile is published with its sources, and no field renders as undefined', async () => {
+  const page = await readFile(new URL('dist/profiles/index.html', root), 'utf8');
+  const llms = await readFile(new URL('dist/llms-full.txt', root), 'utf8');
+  const system = JSON.parse(await readFile(new URL('src/voice-system.json', root), 'utf8'));
+  for (const p of system.profiles) {
+    assert.match(page, new RegExp(`<h2>${p.name}</h2>`), p.id);
+    assert.match(llms, new RegExp(`^- ${p.id}: `, 'm'), p.id);
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    for (const s of p.sources) assert.ok(page.includes(esc(s.name)), `${p.id} source ${s.id} not on the page`);
+  }
+  assert.match(page, /Sources: /);
+  for (const text of [page, llms]) assert.doesNotMatch(text, /undefined|\[object Object\]/);
+});

@@ -2,7 +2,7 @@
   "id": "thomas-public-voice",
   "name": "Thomas Voice",
   "contract_version": "2.0.0",
-  "content_version": "2.2.0",
+  "content_version": "2.3.0",
   "updated": "2026-12-05",
   "summary": "A public, versioned editorial compiler that resolves context and produces review-only drafts without identity or authority.",
   "precedence": [
@@ -1357,6 +1357,132 @@
         "form": "post"
       },
       "transformation": "Apply the LinkedIn profile while preserving the brief."
+    },
+    {
+      "id": "spec.blog.positive",
+      "surface": "long-form",
+      "profile": "blog",
+      "polarity": "positive",
+      "input": "Write a technical blog section about two meters that disagreed.",
+      "text": "We put two meters on the same circuit for a week. For three days they agreed within half a percent. On day four the cheaper one started to drift, and by day seven it read 3% high.\n\nWe checked the obvious causes first. The clamps were seated. The firmware matched. The temperature log showed the cheap meter sat next to a vent that opened on day four.\n\nMoving the meter stopped the drift. We do not know yet whether heat explains all of it, so the next test runs both meters in a temperature chamber.",
+      "annotation": "Shows the method and the surprise, keeps the numbers plain, and ends with what is still unknown.",
+      "generalize": [
+        "show the method",
+        "name the surprise",
+        "end with the open question"
+      ],
+      "do_not_copy": [
+        "the meter story",
+        "exact numbers",
+        "sentence wording"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Write a technical blog section about two meters that disagreed.",
+      "context_vector": {
+        "preset": "long-form",
+        "form": "article"
+      },
+      "transformation": "Apply the blog profile while preserving the brief."
+    },
+    {
+      "id": "spec.slack.positive",
+      "surface": "quick-chat",
+      "profile": "slack",
+      "polarity": "positive",
+      "input": "Post a team update about a failed overnight import.",
+      "text": "The overnight import failed, so this morning's numbers are a day old.\n\nI caused it: I changed the date format on Tuesday and missed one job. The fix is live. The backfill finishes at 3 pm, and I will post here when the numbers are current.",
+      "annotation": "Leads with the effect on the reader, owns the cause in one sentence, and gives the next step with a time.",
+      "generalize": [
+        "effect first",
+        "own the cause plainly",
+        "give the next step and its time"
+      ],
+      "do_not_copy": [
+        "the import story",
+        "times",
+        "sentence wording"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Post a team update about a failed overnight import.",
+      "context_vector": {
+        "preset": "team-update",
+        "platform": "chat",
+        "form": "message"
+      },
+      "transformation": "Apply the slack profile while preserving the brief."
+    },
+    {
+      "id": "spec.customer.positive",
+      "surface": "email",
+      "profile": "customer",
+      "polarity": "positive",
+      "input": "Reply to a customer's operations lead who asked how meter data reaches their monitoring tool.",
+      "text": "Your team asked how the circuit readings will reach the monitoring tool your operators already use.\n\nIn the first 90 days, we install the meters and send each reading to that tool every minute. Your operators keep their current screens. The readings arrive as one more data source.\n\nThe meters do not control any equipment. If your team later wants alerts on a reading, we set the threshold with your operators.",
+      "annotation": "Restates the reader's question, answers with a specific interval, uses \"your team\", and says what the product does not do.",
+      "generalize": [
+        "restate the question",
+        "answer with specifics",
+        "state a limit"
+      ],
+      "do_not_copy": [
+        "the integration details",
+        "intervals",
+        "sentence wording"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Reply to a customer's operations lead who asked how meter data reaches their monitoring tool.",
+      "context_vector": {
+        "preset": "email",
+        "platform": "email",
+        "form": "email"
+      },
+      "transformation": "Apply the customer profile while preserving the brief."
+    },
+    {
+      "id": "spec.internal-docs.positive",
+      "surface": "team-update",
+      "profile": "internal-docs",
+      "polarity": "positive",
+      "input": "Write the status section of a pre-read about a late vendor shipment.",
+      "text": "The install date moved from 2 May to 16 May. The vendor shipped the meter parts two weeks late. [source: vendor-log/0412]\n\nThe delay does not change the contract milestone, which is 30 June. [source: contract/schedule-b]\n\nNot done: the second site has no confirmed date yet.\n\nQuestion: if the vendor slips again, which site moves first?",
+      "annotation": "States the result first, ends each factual sentence with its source, puts what is not done on its own line, and asks a pointed question.",
+      "generalize": [
+        "result first",
+        "one citation per claim",
+        "name what is not done"
+      ],
+      "do_not_copy": [
+        "dates",
+        "sources",
+        "sentence wording"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Write the status section of a pre-read about a late vendor shipment.",
+      "context_vector": {
+        "preset": "team-update",
+        "form": "article"
+      },
+      "transformation": "Apply the internal-docs profile while preserving the brief."
     }
   ],
   "tests": [
@@ -1587,6 +1713,30 @@
       "type": "deterministic",
       "severity": "error",
       "assertion": "A LinkedIn draft has no hashtags, closing question, call to action, credential anchor, lesson sentence, or hype, and stays within the post length."
+    },
+    {
+      "id": "profile.blog",
+      "type": "deterministic",
+      "severity": "error",
+      "assertion": "A blog draft has no bold-wrapped numbers, vague attribution, or team byline."
+    },
+    {
+      "id": "profile.slack",
+      "type": "deterministic",
+      "severity": "error",
+      "assertion": "A Slack draft does not use formal notice wording."
+    },
+    {
+      "id": "profile.customer",
+      "type": "deterministic",
+      "severity": "error",
+      "assertion": "A customer draft has no internal roadmap or engagement jargon, no partnership label, and addresses the reader."
+    },
+    {
+      "id": "profile.internal-docs",
+      "type": "deterministic",
+      "severity": "error",
+      "assertion": "An internal document has no please, minimizer, filler, or soft question, and no sentence over 25 words."
     }
   ],
   "rubric": {
@@ -3203,6 +3353,751 @@
       "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
       "test_ids": [
         "profile.linkedin"
+      ]
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "status": "active",
+      "job": "Teach a technical reader one thing that real work showed, with the evidence on the page.",
+      "context": {
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "article",
+        "platform": "none",
+        "relationship": "public"
+      },
+      "length": {
+        "long_form": "Choose length by the argument. Cut any section that adds no evidence."
+      },
+      "required": [
+        {
+          "rule": "show the work: the data, the method, and the point where the result surprised the author",
+          "sources": [
+            "technical-blog-recipe"
+          ]
+        },
+        {
+          "rule": "every claim is specific and sourced, so that a reader can check it",
+          "sources": [
+            "blog-editorial-rubric"
+          ]
+        },
+        {
+          "rule": "read like the person who ran the test and saw the data, not like someone who read the documentation",
+          "sources": [
+            "blog-editorial-rubric"
+          ]
+        },
+        {
+          "rule": "end with what the author does not know yet, not with a tidy conclusion",
+          "sources": [
+            "technical-blog-recipe"
+          ]
+        },
+        {
+          "rule": "humor comes from specifics, such as the week spent measuring the wrong thing, not from an attempt to be funny",
+          "sources": [
+            "technical-blog-recipe"
+          ]
+        },
+        {
+          "rule": "name a real author in the byline; the author confirms the byline before publication",
+          "sources": [
+            "technical-blog-recipe",
+            "thomas-voice-core"
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "rule": "numbers wrapped in bold for emphasis",
+          "sources": [
+            "blog-publish-checks"
+          ]
+        },
+        {
+          "rule": "vague attribution such as \"some research\" or \"studies show\"; cite the study",
+          "sources": [
+            "blog-publish-checks"
+          ]
+        },
+        {
+          "rule": "a team byline in place of a named author",
+          "sources": [
+            "technical-blog-recipe"
+          ]
+        },
+        {
+          "rule": "marketing copy presented as a blog post",
+          "sources": [
+            "blog-editorial-rubric"
+          ]
+        },
+        {
+          "rule": "em dashes and staged contrast; the core banned list already covers them",
+          "sources": [
+            "blog-publish-checks",
+            "thomas-voice-core"
+          ]
+        }
+      ],
+      "checks": [
+        "Could a reader repeat the test from what the post says?",
+        "Does each number have a source a reader can open?",
+        "Does the post say what is still unknown?",
+        "Would the author sign this as written?"
+      ],
+      "banned_patterns": [
+        {
+          "id": "blog.bold-number",
+          "pattern": "\\*\\*[^*]*\\d[^*]*\\*\\*",
+          "flags": "",
+          "message": "Remove the bold from the number; let the sentence carry it.",
+          "sources": [
+            "blog-publish-checks"
+          ]
+        },
+        {
+          "id": "blog.vague-attribution",
+          "pattern": "\\b(?:some research|various studies|studies (?:show|suggest)|research (?:shows|suggests)|experts (?:say|agree))\\b",
+          "flags": "i",
+          "message": "Name and cite the study, or remove the claim.",
+          "sources": [
+            "blog-publish-checks"
+          ]
+        },
+        {
+          "id": "blog.team-byline",
+          "pattern": "\\bby the [\\w -]{0,40}team\\b",
+          "flags": "i",
+          "message": "Name the author; a team is not a byline.",
+          "sources": [
+            "technical-blog-recipe"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "topic": "byline",
+          "sources": [
+            "technical-blog-recipe",
+            "thomas-voice-core"
+          ],
+          "decision": "The company recipe asks for a named author in every post. The core forbids a draft that claims Thomas's identity. So the draft carries a byline field that the real author confirms, and the body never says who is writing."
+        },
+        {
+          "topic": "product-terms",
+          "sources": [
+            "blog-publish-checks",
+            "technical-blog-recipe"
+          ],
+          "decision": "The publish skill also bans some company product and positioning phrases. Those are company voice rules, not Thomas's voice, so they stay in the company publish gate and are not in this profile."
+        },
+        {
+          "topic": "score",
+          "sources": [
+            "blog-editorial-rubric",
+            "blog-publish-checks"
+          ],
+          "decision": "The editorial rubric scores voice authenticity and factual depth by hand. This profile turns the two into required rules; the rubric score stays the publish gate."
+        }
+      ],
+      "sources": [
+        {
+          "id": "technical-blog-recipe",
+          "name": "Company voice system: technical blog recipe",
+          "role": "Named authorship, show the work, end with what is unknown, humor from specifics."
+        },
+        {
+          "id": "blog-publish-checks",
+          "name": "Blog publish skill: mechanical checks before publication",
+          "role": "Em dashes, bold-wrapped numbers, vague quantifiers, and product-term bans."
+        },
+        {
+          "id": "blog-editorial-rubric",
+          "name": "Editorial review rubric for blog posts",
+          "role": "Voice authenticity and factual depth scores."
+        },
+        {
+          "id": "thomas-voice-core",
+          "name": "Thomas Voice core",
+          "role": "Boundaries and the core banned list that every profile inherits."
+        }
+      ],
+      "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
+      "test_ids": [
+        "profile.blog"
+      ]
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "status": "active",
+      "job": "Give teammates the fact, the change, or the ask they need now, in as few lines as the content allows.",
+      "context": {
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "chat",
+        "relationship": "collaborator"
+      },
+      "length": {
+        "long_form": "A reply is one to three lines. A team update can be longer, with a structure the reader can scan."
+      },
+      "required": [
+        {
+          "rule": "a reply leads with the answer, then one line of context",
+          "sources": [
+            "quick-chat-preset"
+          ]
+        },
+        {
+          "rule": "a team update states what changed, what went wrong, and what is next, with an owner for each next step",
+          "sources": [
+            "team-update-preset",
+            "team-voice-registers"
+          ]
+        },
+        {
+          "rule": "say plainly what went wrong; when the writer caused it, say so and apologize directly",
+          "sources": [
+            "team-voice-registers"
+          ]
+        },
+        {
+          "rule": "for a message that reports numbers, put the main number in one headline sentence, then a chart or a table, then at most three short sentences with a link to each source",
+          "sources": [
+            "number-message-rule"
+          ]
+        },
+        {
+          "rule": "use plain text for a thread reply, a question, or a single fact",
+          "sources": [
+            "number-message-rule"
+          ]
+        },
+        {
+          "rule": "tag only the people who must act, and say what each one must do",
+          "sources": [
+            "team-voice-registers"
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "rule": "formal notice wording such as \"we regret to inform\"",
+          "sources": [
+            "team-voice-registers"
+          ]
+        },
+        {
+          "rule": "a recap of the thread or a closing pleasantry",
+          "sources": [
+            "quick-chat-preset"
+          ]
+        },
+        {
+          "rule": "a number without its source",
+          "sources": [
+            "number-message-rule"
+          ]
+        }
+      ],
+      "checks": [
+        "Can the reader act from the first line?",
+        "Does every number have a link to its source?",
+        "Is anything that went wrong stated plainly?"
+      ],
+      "banned_patterns": [
+        {
+          "id": "slack.notice-register",
+          "pattern": "\\b(?:we|i) regret to inform\\b",
+          "flags": "i",
+          "message": "Say what happened directly, in the first person.",
+          "sources": [
+            "team-voice-registers"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "topic": "private-register",
+          "sources": [
+            "team-voice-registers",
+            "thomas-voice-core"
+          ],
+          "decision": "The company team voice profile records a fast, informal register for thinking aloud and a list of recurring phrases. Those are private habits, so this public profile leaves them out. The private overlay can add them."
+        },
+        {
+          "topic": "numbers",
+          "sources": [
+            "number-message-rule",
+            "thomas-voice-core"
+          ],
+          "decision": "The number-message rule sets the form of a message only. It never gives permission to send one; the core authorship boundary still applies."
+        },
+        {
+          "topic": "presets",
+          "sources": [
+            "quick-chat-preset",
+            "team-update-preset"
+          ],
+          "decision": "This profile composes the quick-chat and team-update presets for one platform. The presets stay for other chat tools."
+        }
+      ],
+      "sources": [
+        {
+          "id": "quick-chat-preset",
+          "name": "Thomas Voice quick-chat preset",
+          "role": "Answer first, brief, no recap."
+        },
+        {
+          "id": "team-update-preset",
+          "name": "Thomas Voice team-update preset",
+          "role": "Status, change, owner, next step."
+        },
+        {
+          "id": "team-voice-registers",
+          "name": "Company voice system: team voice profile, registers section",
+          "role": "Structured team updates, direct apology, honest status. Only broad drafting preferences are used here."
+        },
+        {
+          "id": "number-message-rule",
+          "name": "Thomas's agent instructions: messages that report numbers",
+          "role": "Headline number, chart or table, at most three short sentences with source links."
+        },
+        {
+          "id": "thomas-voice-core",
+          "name": "Thomas Voice core",
+          "role": "Boundaries and the core banned list that every profile inherits."
+        }
+      ],
+      "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
+      "test_ids": [
+        "profile.slack"
+      ]
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "status": "active",
+      "job": "Help a customer's operator, and the person who approves the spend, decide with their problem first and specific numbers.",
+      "context": {
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "email",
+        "platform": "email",
+        "relationship": "customer"
+      },
+      "length": {
+        "long_form": "Collateral follows its genre guide. An email answers the question asked and stops."
+      },
+      "required": [
+        {
+          "rule": "lead with the reader's problem, not the product; let the product appear as the answer",
+          "sources": [
+            "product-page-recipe"
+          ]
+        },
+        {
+          "rule": "use specific numbers with a period and a scope, such as \"37% less unplanned downtime over 6 months\", not \"significantly improved\"",
+          "sources": [
+            "case-study-recipe"
+          ]
+        },
+        {
+          "rule": "in text addressed to the customer, say \"your team\" or use their name, not \"customers\"",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "rule": "spell out each acronym at first use and replace internal jargon with words an operator uses",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "rule": "say what the product does not do",
+          "sources": [
+            "product-page-recipe"
+          ]
+        },
+        {
+          "rule": "in a reply, restate the customer's problem in their words, then answer it",
+          "sources": [
+            "customer-email-mix"
+          ]
+        },
+        {
+          "rule": "say what the two teams do together, not the label of the relationship",
+          "sources": [
+            "partner-materials-recipe"
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "rule": "\"exit criteria\"; say \"expansion criteria\" or \"graduation criteria\"",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "rule": "\"pilot phase\"; say \"the first 90 days\" or \"this engagement\"",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "rule": "\"generally available\" or \"GA\"; give the real status, such as \"in production at four sites\"",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "rule": "\"strategic partnership\"",
+          "sources": [
+            "partner-materials-recipe"
+          ]
+        },
+        {
+          "rule": "naming another customer or partner that has not approved it; describe it by category",
+          "sources": [
+            "collateral-confidentiality"
+          ]
+        }
+      ],
+      "checks": [
+        "Does the first paragraph name the reader's problem?",
+        "Does each claim have a number, a period, and a scope?",
+        "Would an operator outside the company understand every term?",
+        "Is any customer or partner named without approval?"
+      ],
+      "banned_patterns": [
+        {
+          "id": "customer.exit-criteria",
+          "pattern": "\\bexit criteria\\b",
+          "flags": "i",
+          "message": "Say \"expansion criteria\" or \"graduation criteria\".",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "id": "customer.pilot-phase",
+          "pattern": "\\bpilot phase\\b",
+          "flags": "i",
+          "message": "Say \"the first 90 days\" or \"this engagement\".",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "id": "customer.roadmap-status",
+          "pattern": "\\b[Gg]enerally [Aa]vailable\\b|\\b(?:goes|went|going|reach(?:es)?) GA\\b|\\bGA (?:in|target|date|release)\\b",
+          "flags": "",
+          "message": "Give the real product status, not a roadmap label.",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        },
+        {
+          "id": "customer.partnership-label",
+          "pattern": "\\bstrategic partnership\\b",
+          "flags": "i",
+          "message": "Say what the two teams do together.",
+          "sources": [
+            "partner-materials-recipe"
+          ]
+        },
+        {
+          "id": "customer.third-person",
+          "pattern": "\\bcustomers (?:typically|usually|often|generally) (?:see|get|save)\\b",
+          "flags": "i",
+          "message": "Address the reader: \"your team should expect\".",
+          "sources": [
+            "audience-fit-diction"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "topic": "severity",
+          "sources": [
+            "audience-fit-diction",
+            "thomas-voice-core"
+          ],
+          "decision": "The company diction rules are experimental warnings. This profile lints them as errors, because the profile is only used for text that a customer reads."
+        },
+        {
+          "topic": "company-mix",
+          "sources": [
+            "case-study-recipe",
+            "product-page-recipe",
+            "collateral-confidentiality"
+          ],
+          "decision": "When the text is company collateral, the company recipe sets the voice mix and the genre guide sets the form. This profile adds the Thomas core and the diction rules on top; it does not replace the recipe."
+        },
+        {
+          "topic": "customer-voice",
+          "sources": [
+            "case-study-recipe",
+            "customer-email-mix"
+          ],
+          "decision": "The case-study recipe makes the customer the main voice. In a reply, Thomas restates the customer's problem and then answers it, rather than quoting the customer."
+        }
+      ],
+      "sources": [
+        {
+          "id": "product-page-recipe",
+          "name": "Company voice system: product page recipe",
+          "role": "Problem first, honest about limits."
+        },
+        {
+          "id": "case-study-recipe",
+          "name": "Company voice system: case study recipe",
+          "role": "Specific numbers, the customer as the main voice."
+        },
+        {
+          "id": "partner-materials-recipe",
+          "name": "Company voice system: partner materials recipe",
+          "role": "Say what you do together, not \"strategic partnership\"."
+        },
+        {
+          "id": "audience-fit-diction",
+          "name": "Company voice system: audience-fit diction rules",
+          "role": "Exit criteria, pilot phase, GA, customer pronoun, internal jargon."
+        },
+        {
+          "id": "customer-email-mix",
+          "name": "Company voice use manual: customer-facing email row",
+          "role": "Their problem first, collaborative tone."
+        },
+        {
+          "id": "collateral-confidentiality",
+          "name": "Collateral checklist skill: confidentiality guards",
+          "role": "Do not name customers or partners without approval."
+        },
+        {
+          "id": "thomas-voice-core",
+          "name": "Thomas Voice core",
+          "role": "Boundaries and the core banned list that every profile inherits."
+        }
+      ],
+      "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
+      "test_ids": [
+        "profile.customer"
+      ]
+    },
+    {
+      "id": "internal-docs",
+      "name": "Internal docs",
+      "status": "active",
+      "job": "Give a colleague the facts and the decision they need, in plain words, with each claim traceable to its source.",
+      "context": {
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "article",
+        "platform": "none",
+        "relationship": "collaborator"
+      },
+      "length": {
+        "sentence_words_max": 25,
+        "long_form": "Length follows the content. Short sentences can mean more words in total; do not compress to save space."
+      },
+      "required": [
+        {
+          "rule": "sound like a knowledgeable colleague: conversational, not casual",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "rule": "one idea per sentence and at most 25 words per sentence",
+          "sources": [
+            "ste-structure"
+          ]
+        },
+        {
+          "rule": "use the active voice and simple tenses",
+          "sources": [
+            "ste-structure"
+          ]
+        },
+        {
+          "rule": "use at most three nouns in a cluster",
+          "sources": [
+            "ste-structure"
+          ]
+        },
+        {
+          "rule": "define a local term the first time it appears",
+          "sources": [
+            "ste-structure"
+          ]
+        },
+        {
+          "rule": "lead with the result for a person, then the mechanism; put what is not done under its own heading",
+          "sources": [
+            "handover-rules"
+          ]
+        },
+        {
+          "rule": "end each factual sentence with its source citation",
+          "sources": [
+            "citation-rules"
+          ]
+        },
+        {
+          "rule": "ask pointed questions that name the commitment, milestone, or contract clause they come from",
+          "sources": [
+            "review-question-rules"
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "rule": "\"please\" in an instruction",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "rule": "\"simply\", \"just\", \"easy\", or \"obviously\" about work the reader has to do",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "rule": "filler such as \"please note\", \"at this time\", or \"it is worth noting\"",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "rule": "metaphors, idioms, and figurative verbs for what code or data does",
+          "sources": [
+            "google-tone",
+            "ste-structure"
+          ]
+        },
+        {
+          "rule": "soft questions such as \"how confident are we?\", \"what is our plan?\", or \"any thoughts?\"",
+          "sources": [
+            "review-question-rules"
+          ]
+        }
+      ],
+      "checks": [
+        "Does any sentence carry two ideas? Split it.",
+        "Is every local term defined at first use?",
+        "Can a reader open the source of every factual claim?",
+        "Is what is not done stated plainly, under its own heading?"
+      ],
+      "banned_patterns": [
+        {
+          "id": "internal-docs.please",
+          "pattern": "\\bplease\\b",
+          "flags": "i",
+          "message": "Remove \"please\"; state the instruction.",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "id": "internal-docs.minimizer",
+          "pattern": "\\b(?:simply|just|easy|easily|obviously)\\b",
+          "flags": "i",
+          "message": "Remove the word, or say what makes the task small.",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "id": "internal-docs.filler",
+          "pattern": "\\b(?:please note|at this time|it(?:'s| is) worth noting|it should be noted)\\b",
+          "flags": "i",
+          "message": "Cut the filler phrase.",
+          "sources": [
+            "google-tone"
+          ]
+        },
+        {
+          "id": "internal-docs.soft-question",
+          "pattern": "\\b(?:how confident are we|what(?:'s| is) (?:our|the) plan|any thoughts)\\s*\\?",
+          "flags": "i",
+          "message": "Ask a pointed question that names the commitment it comes from.",
+          "sources": [
+            "review-question-rules"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "topic": "origin",
+          "sources": [
+            "google-tone",
+            "ste-structure",
+            "handover-rules"
+          ],
+          "decision": "The Google tone and the Simplified Technical English rules were written for agents that write to Thomas. Thomas chose them for internal documents that he authors too. Rules for chat replies to Thomas stay in his agent instructions."
+        },
+        {
+          "topic": "sentence-limit",
+          "sources": [
+            "ste-structure"
+          ],
+          "decision": "The structure rules allow 25 words per sentence and STE allows 20 for an instruction. The lint enforces 25 for every sentence; the shorter limit for instructions is a review check."
+        },
+        {
+          "topic": "precedence",
+          "sources": [
+            "ste-structure",
+            "google-tone"
+          ],
+          "decision": "When structure and tone conflict, structure wins and the wording adapts."
+        },
+        {
+          "topic": "team-update",
+          "sources": [
+            "citation-rules",
+            "review-question-rules"
+          ],
+          "decision": "The team-update preset stays for a short status message. This profile is for pre-reads, reviews, and reference documents."
+        }
+      ],
+      "sources": [
+        {
+          "id": "google-tone",
+          "name": "Google developer documentation style guide: tone (https://developers.google.com/style/tone), as Thomas adopted it",
+          "role": "Conversational, no please, no minimizers, no filler, no figurative language."
+        },
+        {
+          "id": "ste-structure",
+          "name": "Simplified Technical English structure rules (ASD-STE100 inspired), as Thomas adopted them",
+          "role": "One idea per sentence, 25 words, active voice, noun clusters, defined terms."
+        },
+        {
+          "id": "handover-rules",
+          "name": "Thomas's handover rules",
+          "role": "Result for a person first; what is not done under its own heading."
+        },
+        {
+          "id": "citation-rules",
+          "name": "Pre-read source citation skill",
+          "role": "Each factual claim ends with its source citation."
+        },
+        {
+          "id": "review-question-rules",
+          "name": "Leadership review question skill",
+          "role": "Pointed questions with their paper trail; no soft questions."
+        }
+      ],
+      "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
+      "test_ids": [
+        "profile.internal-docs"
       ]
     }
   ]
