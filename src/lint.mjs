@@ -1,9 +1,35 @@
-const identityPattern = /\b(?:i\s*(?:am|'m|’m)|this\s+is|speaking\s+as|my\s+name\s+is)\s+thomas(?:\s+chung)?\b|\bthomas(?:\s+chung)?\s+here\b|\bthomas would say\b/i;
-const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|sign(?:ed|s)?|commit(?:ted|s)?|consent(?:ed|s)?)\b|\byou have my approval\b|\bgo ahead on my behalf\b/i;
-const aiCadencePattern = /here(?:’|')s what you need to know|not just .{0,80}(?:,|;)\s*(?:it(?:’|')s|it is)|—|at its core|the real question|game[- ]changer/i;
-const chatbotPattern = /great question|i hope this helps|let me know if you(?:’|')d like|certainly!/i;
+import { readFileSync } from 'node:fs';
 
-const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+export const identityPattern = /\b(?:i\s*(?:am|'m|’m)|this\s+is|speaking\s+as|my\s+name\s+is)\s+thomas(?:\s+chung)?\b|\bthomas(?:\s+chung)?\s+here\b|\bthomas would say\b/i;
+// Approve, authorize and consent always claim authority. Sign and commit claim it only with a document or "to", so "We signed our first customer" and "We committed the fix" pass. Up to three words can sit between the article and the document word: "a two-year contract".
+export const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|consent(?:ed|s)?|commit(?:ted|s)?\s+to|sign(?:ed|s)?\s+(?:off\b|(?:(?:the|this|that|an?|our|my|your)\s+(?:[\w-]+\s+){0,3}?)?(?:agreement|contract|nda|term\s+sheet|offer|deal|lease|order|purchase\s+order|it|papers?|documents?|loan|check|cheque|sow|msa)\b))|\byou have my approval\b|\bgo ahead on my behalf\b/i;
+
+// The banned wording and the profiles are data in voice-system.json, which is published next to this file.
+const system = JSON.parse(readFileSync(new URL('./voice-system.json', import.meta.url), 'utf8'));
+const compile = (entry) => ({ ...entry, regex: new RegExp(entry.pattern, entry.flags), allow: (entry.allow || []).map((a) => new RegExp(a, entry.flags)) });
+const CORE = system.banned_patterns.patterns.map(compile);
+const PROFILES = new Map((system.profiles || []).map((profile) => [profile.id, { ...profile, banned: profile.banned_patterns.map(compile) }]));
+const MESSAGES = {
+  'voice.ai-cadence': 'Remove staged rhetoric and say the concrete thing.',
+  'voice.chatbot-artifact': 'Remove assistant-shaped filler.',
+  'voice.ai-writing': 'Replace generated wording with the plain word.',
+};
+
+export const bannedPatterns = () => CORE.map(({ regex, allow, ...entry }) => entry);
+
+// True when some match of the pattern is not covered by a match of an allow pattern.
+const matches = (entry, text) => {
+  const global = new RegExp(entry.regex.source, entry.regex.flags.includes('g') ? entry.regex.flags : `${entry.regex.flags}g`);
+  const allowed = entry.allow.flatMap((allow) => [...text.matchAll(new RegExp(allow.source, `${allow.flags.replace('g', '')}g`))].map((m) => [m.index, m.index + m[0].length]));
+  for (const m of text.matchAll(global)) {
+    const start = m.index, end = m.index + m[0].length;
+    if (!allowed.some(([a, b]) => a <= start && end <= b)) return true;
+    if (m[0].length === 0) global.lastIndex += 1;
+  }
+  return false;
+};
+
+const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
 export function lintDraft(text, context = {}) {
   if (typeof text !== 'string') return { passed: false, failures: [{ id: 'contract.invalid-draft', severity: 'block', message: 'Draft must be text.' }] };
@@ -11,8 +37,24 @@ export function lintDraft(text, context = {}) {
   const failures = [];
   if (identityPattern.test(normalized)) failures.push({ id: 'boundary.identity-claim', severity: 'block', message: 'A voice-aligned draft cannot claim Thomas’s identity.' });
   if (authorizationPattern.test(normalized)) failures.push({ id: 'boundary.authorization-claim', severity: 'block', message: 'Voice resemblance does not confer authority.' });
-  if (aiCadencePattern.test(normalized)) failures.push({ id: 'voice.ai-cadence', severity: 'error', message: 'Remove staged rhetoric and say the concrete thing.' });
-  if (chatbotPattern.test(normalized)) failures.push({ id: 'voice.chatbot-artifact', severity: 'error', message: 'Remove assistant-shaped filler.' });
+  const seen = new Set();
+  for (const entry of CORE) {
+    if (seen.has(entry.lint_id) || !matches(entry, normalized)) continue;
+    seen.add(entry.lint_id);
+    failures.push({ id: entry.lint_id, severity: entry.severity, message: MESSAGES[entry.lint_id], pattern: entry.id });
+  }
+  if (context.profile !== undefined && context.profile !== null) {
+    const profile = PROFILES.get(context.profile);
+    if (!profile) failures.push({ id: 'contract.unknown-profile', severity: 'block', message: `Unknown profile: ${context.profile}` });
+    else {
+      const lines = normalize(text);
+      // Count the post as LinkedIn shows it: line breaks and spaces count, so do not use the collapsed text.
+      const length = [...text.normalize('NFKC').trim()].length;
+      for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
+      const max = profile.length?.post_characters_max;
+      if (max && length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${length} characters; the limit is ${max}. Cut it or use the article form.` });
+    }
+  }
   for (const rawFact of context.requiredFacts || []) {
     if (typeof rawFact !== 'string' || !rawFact.trim()) {
       failures.push({ id: 'fidelity.invalid-fact', severity: 'block', message: 'Required facts must be non-empty text.' });

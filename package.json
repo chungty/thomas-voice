@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test",
-    "verify": "npm run build && npm test"
+    "test": "node scripts/build.mjs && node --test",
+    "verify": "npm test"
   },
   "devDependencies": {
     "ajv": "^8.17.1"

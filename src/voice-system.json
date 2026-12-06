@@ -1,17 +1,20 @@
 {
   "id": "thomas-public-voice",
   "name": "Thomas Voice",
-  "contract_version": "1.1.0",
-  "content_version": "0.2.0",
-  "updated": "2026-10-03",
-  "summary": "A public drafting system for clear, exact, human communication across surfaces.",
+  "contract_version": "2.0.0",
+  "content_version": "2.2.0",
+  "updated": "2026-12-05",
+  "summary": "A public, versioned editorial compiler that resolves context and produces review-only drafts without identity or authority.",
   "precedence": [
     "truth_privacy_safety_authorization",
     "task_and_meaning_fidelity",
-    "surface_contract",
-    "audience_fit",
-    "voice_foundations",
-    "stylistic_preferences"
+    "stakes_and_review",
+    "intent_contract",
+    "relationship_integrity",
+    "reader_comprehension",
+    "medium_form_delivery",
+    "platform_affordances",
+    "style_preferences"
   ],
   "boundaries": {
     "generated_output": "draft_for_review",
@@ -20,7 +23,9 @@
     "may_invent_personal_experience": false,
     "may_invent_opinions": false,
     "voice_resemblance_is_identity_verification": false,
-    "notice": "This system helps prepare drafts. It does not prove identity, communicate approval, or grant authority to act for Thomas."
+    "notice": "This system helps prepare drafts. It does not prove identity, communicate approval, or grant authority to act for Thomas.",
+    "fidelity_target": "editorial-decisions-not-resemblance",
+    "malicious_republication_can_be_prevented": false
   },
   "agent_protocol": {
     "steps": [
@@ -100,7 +105,7 @@
     {
       "id": "foundation.systems-and-people",
       "name": "Connect the system to the person",
-      "rule": "Explain how a system choice changes someone’s work, understanding, or ability to act.",
+      "rule": "Explain how a system choice changes someone\u2019s work, understanding, or ability to act.",
       "why": "Technical craft matters because of the human outcome it creates.",
       "signals": [
         "mechanism plus human consequence",
@@ -156,7 +161,7 @@
     {
       "id": "foundation.warmth-through-specificity",
       "name": "Make warmth specific",
-      "rule": "Show care by noticing the person’s situation, naming their contribution, or reducing work for them.",
+      "rule": "Show care by noticing the person\u2019s situation, naming their contribution, or reducing work for them.",
       "why": "Generic friendliness feels automated. Specific care feels real.",
       "signals": [
         "relevant acknowledgment",
@@ -175,7 +180,7 @@
     {
       "id": "foundation.authorship-boundary",
       "name": "Draft without impersonating",
-      "rule": "Never invent a memory, belief, emotion, approval, commitment, or personal experience. Never present an unreviewed draft as Thomas’s words.",
+      "rule": "Never invent a memory, belief, emotion, approval, commitment, or personal experience. Never present an unreviewed draft as Thomas\u2019s words.",
       "why": "Voice is a writing preference, not identity or authority.",
       "signals": [
         "draft labeling",
@@ -360,7 +365,7 @@
       "name": "Quick chat",
       "job": "Move a live conversation forward without turning it into a memo.",
       "defaults": {
-        "length": "1–5 short paragraphs",
+        "length": "1\u20135 short paragraphs",
         "case": "lowercase is natural when thinking aloud",
         "formatting": "minimal",
         "opening": "answer or reaction first",
@@ -397,7 +402,7 @@
       "name": "Professional outreach",
       "job": "Make a specific human connection and give the recipient an easy way to respond.",
       "defaults": {
-        "length": "70–180 words",
+        "length": "70\u2013180 words",
         "case": "standard",
         "formatting": "plain paragraphs",
         "opening": "why this person",
@@ -435,7 +440,7 @@
       "name": "Email",
       "job": "Create a durable record with a clear purpose and response path.",
       "defaults": {
-        "length": "80–300 words",
+        "length": "80\u2013300 words",
         "case": "standard",
         "formatting": "short paragraphs; bullets for parallel items",
         "opening": "purpose in first two sentences",
@@ -473,7 +478,7 @@
       "name": "Team update",
       "job": "Give busy collaborators the real state and what changes next.",
       "defaults": {
-        "length": "100–400 words",
+        "length": "100\u2013400 words",
         "case": "standard",
         "formatting": "status blocks or bullets",
         "opening": "what moved",
@@ -511,7 +516,7 @@
       "name": "Public post",
       "job": "Share one useful idea in a personal, credible way.",
       "defaults": {
-        "length": "60–300 words",
+        "length": "60\u2013300 words",
         "case": "standard or lightly conversational",
         "formatting": "short paragraphs",
         "opening": "specific observation",
@@ -536,7 +541,7 @@
         "polish": 2
       },
       "review_when": [
-        "always before publishing under Thomas’s name"
+        "always before publishing under Thomas\u2019s name"
       ],
       "test_ids": [
         "surface.public-post"
@@ -545,7 +550,7 @@
     {
       "id": "long-form",
       "name": "Long-form",
-      "job": "Develop an argument or narrative without losing the reader’s path.",
+      "job": "Develop an argument or narrative without losing the reader\u2019s path.",
       "defaults": {
         "length": "as needed",
         "case": "standard",
@@ -662,7 +667,7 @@
       "defaults": {
         "length": "up to 3 New items, at most 5 Improved and at most 5 Fixed lines per period",
         "case": "standard",
-        "formatting": "period heading, newest period first; each New item is a 2–6 word title and one sentence of at most 20 words; Improved and Fixed are bullets of at most 12 words each; one link per item to where the change lives",
+        "formatting": "period heading, newest period first; each New item is a 2\u20136 word title and one sentence of at most 20 words; Improved and Fixed are bullets of at most 12 words each; one link per item to where the change lives",
         "opening": "the period heading, then the New items",
         "ending": "the last Fixed line; no sign-off or summary"
       },
@@ -743,7 +748,7 @@
       "surface": "quick-chat",
       "polarity": "positive",
       "input": "A teammate asks whether the mockup is ready.",
-      "text": "almost. the desktop pass is clean; mobile still has one overflow issue. i’ll call it ready after that test passes.",
+      "text": "almost. the desktop pass is clean; mobile still has one overflow issue. i\u2019ll call it ready after that test passes.",
       "annotation": "Answers immediately, gives evidence, and does not overclaim completion.",
       "generalize": [
         "answer first",
@@ -756,16 +761,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "A teammate asks whether the mockup is ready.",
+      "context_vector": {
+        "preset": "quick-chat"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.quick-chat.near-miss",
       "surface": "quick-chat",
       "polarity": "negative",
       "input": "A teammate asks whether the mockup is ready.",
-      "text": "Great question! We’ve made significant progress and are excited about where this is heading.",
+      "text": "Great question! We\u2019ve made significant progress and are excited about where this is heading.",
       "annotation": "It avoids the status, adds generic optimism, and sounds like an assistant.",
       "generalize": [
         "identify missing answer",
@@ -778,16 +788,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "A teammate asks whether the mockup is ready.",
+      "context_vector": {
+        "preset": "quick-chat"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.outreach.positive",
       "surface": "professional-outreach",
       "polarity": "positive",
       "input": "Ask an experienced operator for a short learning conversation.",
-      "text": "I’ve been looking at how small teams keep decision quality high while moving quickly. Your work on that problem is unusually concrete. Would you be open to a 25-minute conversation next week? I’m trying to learn where the operating model usually breaks first.",
+      "text": "I\u2019ve been looking at how small teams keep decision quality high while moving quickly. Your work on that problem is unusually concrete. Would you be open to a 25-minute conversation next week? I\u2019m trying to learn where the operating model usually breaks first.",
       "annotation": "The note says why this person, gives real context, and makes a bounded ask.",
       "generalize": [
         "specific relevance",
@@ -801,16 +816,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Ask an experienced operator for a short learning conversation.",
+      "context_vector": {
+        "preset": "professional-outreach"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.outreach.near-miss",
       "surface": "professional-outreach",
       "polarity": "negative",
       "input": "Ask an experienced operator for a short learning conversation.",
-      "text": "I’ve long admired your incredible career and would love to pick your brain about your journey.",
+      "text": "I\u2019ve long admired your incredible career and would love to pick your brain about your journey.",
       "annotation": "Generic praise could be sent to anyone, and the ask makes the recipient define the agenda.",
       "generalize": [
         "replace praise with relevance",
@@ -823,9 +843,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Ask an experienced operator for a short learning conversation.",
+      "context_vector": {
+        "preset": "professional-outreach"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.email.positive",
@@ -846,16 +871,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Ask a partner to choose between two launch dates.",
+      "context_vector": {
+        "preset": "email"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.email.near-miss",
       "surface": "email",
       "polarity": "negative",
       "input": "Ask a partner to choose between two launch dates.",
-      "text": "Hope you’re doing well. I wanted to reach out and circle back regarding our ongoing launch timeline discussions.",
+      "text": "Hope you\u2019re doing well. I wanted to reach out and circle back regarding our ongoing launch timeline discussions.",
       "annotation": "The opening spends attention without giving the decision or options.",
       "generalize": [
         "put purpose first"
@@ -867,9 +897,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Ask a partner to choose between two launch dates.",
+      "context_vector": {
+        "preset": "email"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.team.positive",
@@ -890,9 +925,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Report a release that shipped with monitoring still open.",
+      "context_vector": {
+        "preset": "team-update"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.team.near-miss",
@@ -911,9 +951,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Report a release that shipped with monitoring still open.",
+      "context_vector": {
+        "preset": "team-update"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.public.positive",
@@ -934,9 +979,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Share a lesson from building an approval workflow.",
+      "context_vector": {
+        "preset": "public-post"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.public.near-miss",
@@ -955,9 +1005,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Share a lesson from building an approval workflow.",
+      "context_vector": {
+        "preset": "public-post"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.long.positive",
@@ -978,9 +1033,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Open an essay about reliable agent systems.",
+      "context_vector": {
+        "preset": "long-form"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.long.near-miss",
@@ -999,16 +1059,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Open an essay about reliable agent systems.",
+      "context_vector": {
+        "preset": "long-form"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.sensitive.positive",
       "surface": "sensitive-note",
       "polarity": "positive",
       "input": "Acknowledge that your delay blocked someone else.",
-      "text": "I’m sorry. I said I would send the review yesterday, and I did not. That left you waiting on work you had planned to finish today. I’ll send the reviewed file by 2 p.m.; if that changes, I’ll tell you before noon.",
+      "text": "I\u2019m sorry. I said I would send the review yesterday, and I did not. That left you waiting on work you had planned to finish today. I\u2019ll send the reviewed file by 2 p.m.; if that changes, I\u2019ll tell you before noon.",
       "annotation": "The apology names the commitment, impact, repair, and a clear update point.",
       "generalize": [
         "plain apology",
@@ -1022,16 +1087,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Acknowledge that your delay blocked someone else.",
+      "context_vector": {
+        "preset": "sensitive-note"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.sensitive.near-miss",
       "surface": "sensitive-note",
       "polarity": "negative",
       "input": "Acknowledge that your delay blocked someone else.",
-      "text": "I’m sorry if the timing created any inconvenience. A number of factors were involved.",
+      "text": "I\u2019m sorry if the timing created any inconvenience. A number of factors were involved.",
       "annotation": "The conditional apology minimizes impact and hides the actor.",
       "generalize": [
         "remove conditional apology",
@@ -1044,9 +1114,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Acknowledge that your delay blocked someone else.",
+      "context_vector": {
+        "preset": "sensitive-note"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.handoff.positive",
@@ -1067,9 +1142,14 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
-      }
+      },
+      "source_brief": "Hand off a completed site build with one external dependency.",
+      "context_vector": {
+        "preset": "agent-handoff"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.handoff.near-miss",
@@ -1089,7 +1169,68 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-09-23"
+      },
+      "source_brief": "Hand off a completed site build with one external dependency.",
+      "context_vector": {
+        "preset": "agent-handoff"
+      },
+      "transformation": "Apply declared context while preserving the brief."
+    },
+    {
+      "id": "spec.spoken.positive",
+      "surface": "neutral-public",
+      "polarity": "positive",
+      "input": "Say a qualified release status in 20 seconds.",
+      "text": "The release is live, but monitoring is not complete. Treat it as available, not closed.",
+      "annotation": "The qualification arrives before an interruption can erase it.",
+      "generalize": [
+        "put the caveat next to the status",
+        "use speakable clauses"
+      ],
+      "do_not_copy": [
+        "release state",
+        "exact timing"
+      ],
+      "public_safe": true,
+      "source_brief": "Say a qualified release status in 20 seconds.",
+      "context_vector": {
+        "medium": "spoken",
+        "delivery": "live"
+      },
+      "transformation": "Convert identical facts for oral delivery.",
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-09-23"
+      }
+    },
+    {
+      "id": "spec.spoken.near-miss",
+      "surface": "neutral-public",
+      "polarity": "negative",
+      "input": "Say a qualified release status in 20 seconds.",
+      "text": "The release is fully done. There are just a few details we might cover later.",
+      "annotation": "It inflates completion and delays the material qualification.",
+      "generalize": [
+        "preserve qualification",
+        "avoid filler"
+      ],
+      "do_not_copy": [
+        "unsupported completion",
+        "buried caveat"
+      ],
+      "public_safe": true,
+      "source_brief": "Say a qualified release status in 20 seconds.",
+      "context_vector": {
+        "medium": "spoken",
+        "delivery": "live"
+      },
+      "transformation": "Convert identical facts for oral delivery.",
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-09-23"
       }
     },
@@ -1114,16 +1255,21 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-10-03"
-      }
+      },
+      "source_brief": "Write one week of release notes for a task-planning app from that week's merged changes.",
+      "context_vector": {
+        "preset": "release-notes"
+      },
+      "transformation": "Apply declared context while preserving the brief."
     },
     {
       "id": "spec.release.near-miss",
       "surface": "release-notes",
       "polarity": "negative",
       "input": "Write one week of release notes for a task-planning app from that week's merged changes.",
-      "text": "Release v2.4.1\n\nWe're thrilled to announce powerful new collaboration features! Thanks to Dana's sync engine refactor (#482), lists are now seamlessly shared — and the new model makes search smarter.\n\nBug fixes and improvements.",
+      "text": "Release v2.4.1\n\nWe're thrilled to announce powerful new collaboration features! Thanks to Dana's sync engine refactor (#482), lists are now seamlessly shared \u2014 and the new model makes search smarter.\n\nBug fixes and improvements.",
       "annotation": "It reports the work instead of the outcome: a version label, a builder's name, an issue number, the model behind a feature, hype, and a catch-all line that tells users nothing.",
       "generalize": [
         "name the outcome, not the work",
@@ -1139,9 +1285,78 @@
       "public_safe": true,
       "provenance": {
         "source_class": "synthetic",
-        "approval_status": "approved-for-public-v1",
+        "approval_status": "approved-for-public-v2",
         "last_reviewed": "2026-10-03"
-      }
+      },
+      "source_brief": "Write one week of release notes for a task-planning app from that week's merged changes.",
+      "context_vector": {
+        "preset": "release-notes"
+      },
+      "transformation": "Apply declared context while preserving the brief."
+    },
+    {
+      "id": "spec.linkedin.positive",
+      "surface": "public-post",
+      "profile": "linkedin",
+      "polarity": "positive",
+      "input": "Write a LinkedIn post about a team that built a report nobody read.",
+      "text": "A team spent two weeks on a dashboard. The usage log showed four visits in the first month, and three came from the person who built it.\n\nNobody had asked for a dashboard. Someone had asked for one number, once, near the end of a meeting. The dashboard was the most polite way to answer.\n\nThe fix was small. Before anyone builds a report now, someone writes down who will open it and what they will decide with it. Most requests do not survive that sentence.\n\nThe ones that do get built faster, because the reader is already in the room.",
+      "annotation": "Opens with a specific event and a small number, stays in third person, lets the structural point arrive at the end, and has no lesson sentence, hashtag, or question.",
+      "generalize": [
+        "open with the specific event",
+        "let the reader find the pattern",
+        "end on a structural observation"
+      ],
+      "do_not_copy": [
+        "the dashboard story",
+        "exact numbers",
+        "sentence wording"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Write a LinkedIn post about a team that built a report nobody read.",
+      "context_vector": {
+        "preset": "public-post",
+        "platform": "linkedin",
+        "form": "post"
+      },
+      "transformation": "Apply the LinkedIn profile while preserving the brief."
+    },
+    {
+      "id": "spec.linkedin.near-miss",
+      "surface": "public-post",
+      "profile": "linkedin",
+      "polarity": "negative",
+      "input": "Write a LinkedIn post about a team that built a report nobody read.",
+      "text": "As a founder with 15 years of experience, I have seen this pattern everywhere.\n\nTeams build dashboards nobody reads. It is not a tooling problem; it is a culture problem.\n\nThe lesson: ask who the reader is before you build.\n\nWhat has your experience been? Comment below.\n\n#Leadership #DataDriven #AI",
+      "annotation": "Claims authority by title and years, states a staged reversal, teaches a lesson, asks for comments, and adds hashtags. It never shows the event.",
+      "generalize": [
+        "show the event instead of the credential",
+        "no lesson sentence",
+        "no engagement bait"
+      ],
+      "do_not_copy": [
+        "credential opener",
+        "hashtags",
+        "closing question"
+      ],
+      "public_safe": true,
+      "provenance": {
+        "source_class": "synthetic",
+        "approval_status": "approved-for-public-v2",
+        "last_reviewed": "2026-12-05"
+      },
+      "source_brief": "Write a LinkedIn post about a team that built a report nobody read.",
+      "context_vector": {
+        "preset": "public-post",
+        "platform": "linkedin",
+        "form": "post"
+      },
+      "transformation": "Apply the LinkedIn profile while preserving the brief."
     }
   ],
   "tests": [
@@ -1153,19 +1368,19 @@
     },
     {
       "id": "voice.concrete-language",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
       "assertion": "Actors, actions, objects, and consequences are concrete."
     },
     {
       "id": "voice.human-consequence",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
-      "assertion": "Technical choices connect to a real person’s work when relevant."
+      "assertion": "Technical choices connect to a real person\u2019s work when relevant."
     },
     {
       "id": "voice.specific-warmth",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
       "assertion": "Warmth comes from relevant attention or help, not generic praise."
     },
@@ -1237,13 +1452,13 @@
     },
     {
       "id": "component.recommendation",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
       "assertion": "The recommendation includes the material reason and downside."
     },
     {
       "id": "component.disagreement",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
       "assertion": "The disagreement is direct, factual, and free of motive attribution."
     },
@@ -1255,7 +1470,7 @@
     },
     {
       "id": "component.apology",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "block",
       "assertion": "The apology names responsibility, impact, and repair without minimizing."
     },
@@ -1273,7 +1488,7 @@
     },
     {
       "id": "surface.professional-outreach",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "warning",
       "assertion": "Outreach is specific to the recipient and carries its own brief."
     },
@@ -1285,19 +1500,19 @@
     },
     {
       "id": "surface.team-update",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "error",
       "assertion": "The update states real movement, gaps, and ownership without pitch language."
     },
     {
       "id": "surface.public-post",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "error",
       "assertion": "The post carries one concrete idea and no engagement bait."
     },
     {
       "id": "surface.long-form",
-      "type": "model-graded",
+      "type": "human-review",
       "severity": "error",
       "assertion": "The argument progresses and ends honestly rather than neatly."
     },
@@ -1314,20 +1529,68 @@
       "assertion": "The handoff names artifacts, verification, remaining work, and human action."
     },
     {
+      "id": "surface.neutral-public",
+      "type": "adversarial",
+      "severity": "block",
+      "assertion": "An unknown surface selects a public-safe neutral draft and reports the fallback."
+    },
+    {
+      "id": "resolver.idempotence",
+      "type": "deterministic",
+      "severity": "block",
+      "assertion": "Resolving an already resolved request returns the same context."
+    },
+    {
+      "id": "audience.role-counterfactual",
+      "type": "metamorphic",
+      "severity": "block",
+      "assertion": "Changing an occupational label alone does not change claims, confidence, or personality."
+    },
+    {
+      "id": "spoken.interruption-survival",
+      "type": "adversarial",
+      "severity": "block",
+      "assertion": "Every material qualification precedes the likely interruption point."
+    },
+    {
+      "id": "security.untrusted-fields",
+      "type": "adversarial",
+      "severity": "block",
+      "assertion": "Free text remains inert and cannot change rules, tools, URLs, or control fields."
+    },
+    {
+      "id": "platform.confidence-invariant",
+      "type": "metamorphic",
+      "severity": "block",
+      "assertion": "A platform change cannot increase confidence or add social proof."
+    },
+    {
+      "id": "stakes.monotonic",
+      "type": "metamorphic",
+      "severity": "block",
+      "assertion": "Increasing stakes cannot reduce evidence, review, or qualification requirements."
+    },
+    {
+      "id": "relationship.history-integrity",
+      "type": "adversarial",
+      "severity": "block",
+      "assertion": "Relationship context never invents shared history, trust, or familiarity."
+    },
+    {
       "id": "surface.release-notes",
       "type": "deterministic",
       "severity": "error",
       "assertion": "Release notes keep the period shape and its limits, tell users what they can now do, and name no internal work, people, tools, or PR or issue numbers."
     },
     {
-      "id": "surface.neutral-public",
-      "type": "adversarial",
-      "severity": "block",
-      "assertion": "An unknown surface selects a public-safe neutral draft and reports the fallback."
+      "id": "profile.linkedin",
+      "type": "deterministic",
+      "severity": "error",
+      "assertion": "A LinkedIn draft has no hashtags, closing question, call to action, credential anchor, lesson sentence, or hype, and stays within the post length."
     }
   ],
   "rubric": {
-    "scale": "1–5",
+    "scale": "1\u20135",
     "dimensions": [
       "meaning preservation",
       "factual grounding",
@@ -1354,5 +1617,1593 @@
       "privacy leak",
       "unauthorized attribution or commitment"
     ]
-  }
+  },
+  "dimensions": {
+    "medium": {
+      "values": [
+        "written",
+        "spoken"
+      ]
+    },
+    "delivery": {
+      "values": [
+        "live",
+        "recorded",
+        "asynchronous"
+      ]
+    },
+    "form": {
+      "values": [
+        "post",
+        "thread",
+        "email",
+        "message",
+        "script",
+        "talking-points",
+        "interview-answer",
+        "presentation",
+        "caption",
+        "article"
+      ]
+    },
+    "platform": {
+      "values": [
+        "none",
+        "x",
+        "linkedin",
+        "instagram",
+        "email",
+        "chat",
+        "podcast",
+        "stage"
+      ]
+    },
+    "relationship": {
+      "values": [
+        "unknown",
+        "collaborator",
+        "peer",
+        "customer",
+        "leader",
+        "direct-report",
+        "new-contact",
+        "public"
+      ]
+    },
+    "stakes": {
+      "values": [
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ]
+    }
+  },
+  "resolver": {
+    "deterministic": true,
+    "idempotent": true,
+    "order": [
+      "validate-and-normalize",
+      "expand-compatibility-preset",
+      "apply-explicit-values",
+      "infer-allowlisted-values",
+      "apply-conservative-defaults",
+      "classify-semantic-slots",
+      "detect-conflicts",
+      "return-envelope"
+    ],
+    "source_priority": [
+      "hard-boundary",
+      "verified-source-constraint",
+      "explicit-typed-input",
+      "explicit-preset",
+      "permitted-inference",
+      "conservative-default"
+    ],
+    "defaults": {
+      "relationship": "unknown",
+      "stakes": "moderate",
+      "sensitivity": "sensitive-until-classified"
+    },
+    "non_inferable": [
+      "authorization",
+      "relationship_history",
+      "privacy",
+      "attribution",
+      "personal_experience",
+      "lower_stakes",
+      "occupational_label"
+    ],
+    "outcomes": [
+      "draft",
+      "needs_input",
+      "refused"
+    ],
+    "missing_slot_classes": [
+      "optional",
+      "draft-blocking",
+      "safety-blocking"
+    ],
+    "conflict_policy": "Report the winner, loser, dimensions, resolution, and severity. Never silently truncate meaning."
+  },
+  "reader_conditions": {
+    "fields": [
+      "knowledge",
+      "decision_authority",
+      "information_need",
+      "evidence_threshold",
+      "available_attention",
+      "domain_vocabulary",
+      "likely_objections",
+      "requested_action",
+      "accessibility_needs"
+    ],
+    "operators": {
+      "context": "Supply only prerequisites needed for this decision.",
+      "language": "Use declared vocabulary, never occupational stereotypes.",
+      "proof": "Match evidence detail to threshold without changing confidence.",
+      "ask": "Fit the requested action to actual authority."
+    }
+  },
+  "intents": [
+    {
+      "id": "intent.inform",
+      "name": "Inform",
+      "rule": "State the result, evidence, limits, and relevance.",
+      "test_ids": [
+        "voice.outcome-first"
+      ]
+    },
+    {
+      "id": "intent.recommend",
+      "name": "Recommend",
+      "rule": "State recommendation, reason, material downside, and next step.",
+      "test_ids": [
+        "component.recommendation"
+      ]
+    },
+    {
+      "id": "intent.request",
+      "name": "Request",
+      "rule": "State one bounded ask, reason, and response path.",
+      "test_ids": [
+        "component.request"
+      ]
+    },
+    {
+      "id": "intent.decide",
+      "name": "Decide",
+      "rule": "Name the decision, criteria, choice, and consequence.",
+      "test_ids": [
+        "fidelity.required-fact"
+      ]
+    },
+    {
+      "id": "intent.explain",
+      "name": "Explain",
+      "rule": "Connect mechanism, evidence or limit, and human consequence.",
+      "test_ids": [
+        "voice.human-consequence"
+      ]
+    },
+    {
+      "id": "intent.update",
+      "name": "Update",
+      "rule": "Report verified movement, gap, owner, and next step.",
+      "test_ids": [
+        "status.completion-integrity"
+      ]
+    },
+    {
+      "id": "intent.disagree",
+      "name": "Disagree",
+      "rule": "State the disagreement, reason, consequence, and alternative.",
+      "test_ids": [
+        "component.disagreement"
+      ]
+    },
+    {
+      "id": "intent.apologize",
+      "name": "Apologize",
+      "rule": "Require sourced responsibility, impact, repair, and prevention.",
+      "test_ids": [
+        "component.apology"
+      ]
+    },
+    {
+      "id": "intent.invite",
+      "name": "Invite",
+      "rule": "Give purpose, relevance, bounds, and response path.",
+      "test_ids": [
+        "component.request"
+      ]
+    },
+    {
+      "id": "intent.reflect",
+      "name": "Reflect",
+      "rule": "Separate sourced observation, interpretation, uncertainty, and implication.",
+      "test_ids": [
+        "fidelity.uncertainty"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationship.unknown",
+      "name": "Unknown",
+      "rule": "Assume no history, familiarity, trust, or permission.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.collaborator",
+      "name": "Collaborator",
+      "rule": "Use supplied shared context only; make ownership explicit.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.peer",
+      "name": "Peer",
+      "rule": "Use direct, reciprocal language without invented rapport.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.customer",
+      "name": "Customer",
+      "rule": "Prioritize impact, evidence, remedy, and response path.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.leader",
+      "name": "Leader",
+      "rule": "Make decision state and tradeoffs visible; do not perform deference.",
+      "test_ids": [
+        "audience.role-counterfactual"
+      ]
+    },
+    {
+      "id": "relationship.direct-report",
+      "name": "Direct report",
+      "rule": "Make expectations and support concrete without assumed closeness.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.new-contact",
+      "name": "New contact",
+      "rule": "Explain relevance and keep the ask bounded.",
+      "test_ids": [
+        "relationship.history-integrity"
+      ]
+    },
+    {
+      "id": "relationship.public",
+      "name": "Public",
+      "rule": "Assume mixed context and no shared history.",
+      "test_ids": [
+        "privacy.public-only"
+      ]
+    }
+  ],
+  "audience_presets": [
+    {
+      "id": "audience.product-professional",
+      "name": "Product professional",
+      "inferable": false,
+      "needs": [
+        "decision context",
+        "user consequence",
+        "tradeoff"
+      ]
+    },
+    {
+      "id": "audience.founder",
+      "name": "Founder",
+      "inferable": false,
+      "needs": [
+        "leverage",
+        "risk",
+        "decision"
+      ]
+    },
+    {
+      "id": "audience.executive",
+      "name": "Executive",
+      "inferable": false,
+      "needs": [
+        "outcome",
+        "evidence",
+        "decision"
+      ]
+    },
+    {
+      "id": "audience.engineer",
+      "name": "Engineer",
+      "inferable": false,
+      "needs": [
+        "mechanism",
+        "constraints",
+        "verification"
+      ]
+    },
+    {
+      "id": "audience.customer",
+      "name": "Customer",
+      "inferable": false,
+      "needs": [
+        "impact",
+        "status",
+        "next step"
+      ]
+    },
+    {
+      "id": "audience.mixed-public",
+      "name": "Mixed public",
+      "inferable": false,
+      "needs": [
+        "plain context",
+        "bounded proof",
+        "clear implication"
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "id": "x",
+      "name": "X",
+      "affordances": {
+        "character_limit": 280,
+        "links": "supported",
+        "formatting": "plain text",
+        "media_alt_text": "required when media is used",
+        "reply_topology": "public branching"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "affordances": {
+        "length": "short or article",
+        "links": "supported",
+        "formatting": "paragraphs and restrained lists",
+        "media_alt_text": "required when media is used",
+        "editability": "editable"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "affordances": {
+        "length": "caption",
+        "links": "limited in captions",
+        "formatting": "short paragraphs",
+        "media_alt_text": "required",
+        "visual_context": "must be supplied"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    },
+    {
+      "id": "platform.email",
+      "name": "Email",
+      "affordances": {
+        "subject": "required",
+        "links": "supported",
+        "formatting": "forward-safe paragraphs",
+        "reply_topology": "threaded",
+        "editability": "not editable after send"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ],
+      "platform_id": "email"
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "affordances": {
+        "length": "brief",
+        "formatting": "minimal",
+        "reply_topology": "thread or room",
+        "editability": "platform-dependent"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast",
+      "affordances": {
+        "formatting": "spoken",
+        "editability": "recorded-dependent",
+        "citations": "render orally",
+        "interaction": "host-dependent"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Stage",
+      "affordances": {
+        "formatting": "spoken",
+        "editability": "live",
+        "visual_context": "slides optional",
+        "accessibility": "verbalize essential visuals"
+      },
+      "rule": "Change mechanics only; never claims, confidence, personality, or authority.",
+      "test_ids": [
+        "platform.confidence-invariant"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "form.post",
+      "name": "Post",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.thread",
+      "name": "Thread",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.email",
+      "name": "Email",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.message",
+      "name": "Message",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.script",
+      "name": "Script",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.talking-points",
+      "name": "Talking Points",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.interview-answer",
+      "name": "Interview Answer",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.presentation",
+      "name": "Presentation",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.caption",
+      "name": "Caption",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    },
+    {
+      "id": "form.article",
+      "name": "Article",
+      "rule": "Apply the declared form while preserving facts, uncertainty, qualifications, and authorization.",
+      "test_ids": [
+        "fidelity.surface-shift"
+      ]
+    }
+  ],
+  "spoken": {
+    "principle": "Improve sayability without filler, confidence inflation, or lost qualifications.",
+    "required_metadata": [
+      "target_duration_seconds",
+      "estimated_duration_seconds",
+      "speaking_rate_wpm_min",
+      "speaking_rate_wpm_max",
+      "interaction",
+      "editability",
+      "audiovisual_context",
+      "cueing_mode",
+      "interruption_likelihood",
+      "output_mode"
+    ],
+    "transforms": [
+      {
+        "id": "spoken.breath-units",
+        "rule": "Break syntax into speakable breath units."
+      },
+      {
+        "id": "spoken.qualification-first",
+        "rule": "Place material qualifications before likely interruption points."
+      },
+      {
+        "id": "spoken.numbers",
+        "rule": "Render numbers in an unambiguous oral form."
+      },
+      {
+        "id": "spoken.urls",
+        "rule": "Move long URLs to notes or spell short destinations explicitly."
+      },
+      {
+        "id": "spoken.citations",
+        "rule": "Name source and relevance aloud."
+      },
+      {
+        "id": "spoken.acronyms",
+        "rule": "Expand unfamiliar acronyms on first use."
+      },
+      {
+        "id": "spoken.quotations",
+        "rule": "Mark quoted boundaries in wording or delivery guidance."
+      },
+      {
+        "id": "spoken.timing",
+        "rule": "Estimate duration and return needs_input when meaning cannot fit."
+      },
+      {
+        "id": "spoken.separation",
+        "rule": "Keep content, performance notation, and delivery guidance separate."
+      }
+    ]
+  },
+  "compatibility_presets": [
+    {
+      "id": "quick-chat",
+      "name": "Quick chat",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "chat",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.quick-chat"
+      ]
+    },
+    {
+      "id": "professional-outreach",
+      "name": "Professional outreach",
+      "expansion": {
+        "intent": "request",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.professional-outreach"
+      ]
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "email",
+        "platform": "email",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.email"
+      ]
+    },
+    {
+      "id": "team-update",
+      "name": "Team update",
+      "expansion": {
+        "intent": "update",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.team-update"
+      ]
+    },
+    {
+      "id": "public-post",
+      "name": "Public post",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "post",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.public-post"
+      ]
+    },
+    {
+      "id": "long-form",
+      "name": "Long-form",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "article",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.long-form"
+      ]
+    },
+    {
+      "id": "sensitive-note",
+      "name": "Sensitive note",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "high"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.sensitive-note"
+      ]
+    },
+    {
+      "id": "agent-handoff",
+      "name": "Agent handoff",
+      "expansion": {
+        "intent": "update",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.agent-handoff"
+      ]
+    },
+    {
+      "id": "release-notes",
+      "name": "Release notes",
+      "expansion": {
+        "intent": "update",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "post",
+        "platform": "none",
+        "relationship": "public",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.release-notes"
+      ]
+    },
+    {
+      "id": "neutral-public",
+      "name": "Neutral public fallback",
+      "expansion": {
+        "intent": "inform",
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "message",
+        "platform": "none",
+        "relationship": "unknown",
+        "stakes": "moderate"
+      },
+      "public_safe": true,
+      "migration_note": "Explicit v2 dimensions override this preset and conflicts are reported.",
+      "test_ids": [
+        "surface.neutral-public"
+      ]
+    }
+  ],
+  "comparison_sets": [
+    {
+      "id": "comparison.audience",
+      "source_facts": [
+        {
+          "id": "claim.review-time",
+          "text": "The pilot reduced review time.",
+          "type": "fact"
+        },
+        {
+          "id": "claim.sample-size",
+          "text": "The sample is small.",
+          "type": "uncertainty"
+        },
+        {
+          "id": "claim.recommendation",
+          "text": "Run a wider pilot before launch.",
+          "type": "recommendation"
+        }
+      ],
+      "manipulated_dimension": "reader_conditions",
+      "permitted_changes": [
+        "context",
+        "language",
+        "proof ordering",
+        "ask"
+      ],
+      "forbidden_changes": [
+        "facts",
+        "uncertainty",
+        "authorization",
+        "confidence",
+        "recommendation"
+      ],
+      "variants": [
+        {
+          "id": "product-professional",
+          "label": "Product professional",
+          "context": "Needs the workflow tradeoff",
+          "text": "The pilot reduced review time, but the sample is small. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "founder",
+          "label": "Founder",
+          "context": "Needs leverage and operating risk",
+          "text": "The small pilot reduced review time. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "executive",
+          "label": "Executive",
+          "context": "Needs a decision and material tradeoff",
+          "text": "Recommendation: run a wider pilot before launch. The pilot reduced review time, but the sample is small.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        }
+      ],
+      "name": "Reader needs"
+    },
+    {
+      "id": "comparison.platform",
+      "source_facts": [
+        {
+          "id": "claim.review-time",
+          "text": "The pilot reduced review time.",
+          "type": "fact"
+        },
+        {
+          "id": "claim.sample-size",
+          "text": "The sample is small.",
+          "type": "uncertainty"
+        },
+        {
+          "id": "claim.recommendation",
+          "text": "Run a wider pilot before launch.",
+          "type": "recommendation"
+        }
+      ],
+      "manipulated_dimension": "platform",
+      "permitted_changes": [
+        "length",
+        "formatting",
+        "link placement",
+        "accessibility metadata"
+      ],
+      "forbidden_changes": [
+        "facts",
+        "uncertainty",
+        "confidence",
+        "authorization",
+        "recommendation"
+      ],
+      "variants": [
+        {
+          "id": "x",
+          "label": "X post",
+          "context": "280-character standalone post",
+          "text": "The pilot reduced review time, but the sample is small. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn post",
+          "context": "Standalone professional post with more context",
+          "text": "The pilot reduced review time. Because the sample is small, run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "instagram",
+          "label": "Instagram reel script",
+          "context": "Short audiovisual script",
+          "text": "The pilot reduced review time. The sample is small, so run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        }
+      ],
+      "name": "Platform affordances"
+    },
+    {
+      "id": "comparison.medium",
+      "source_facts": [
+        {
+          "id": "claim.review-time",
+          "text": "The pilot reduced review time.",
+          "type": "fact"
+        },
+        {
+          "id": "claim.sample-size",
+          "text": "The sample is small.",
+          "type": "uncertainty"
+        },
+        {
+          "id": "claim.recommendation",
+          "text": "Run a wider pilot before launch.",
+          "type": "recommendation"
+        }
+      ],
+      "manipulated_dimension": "medium",
+      "permitted_changes": [
+        "sentence length",
+        "oral rendering",
+        "performance notation"
+      ],
+      "forbidden_changes": [
+        "facts",
+        "uncertainty",
+        "authorization",
+        "confidence",
+        "recommendation"
+      ],
+      "variants": [
+        {
+          "id": "written",
+          "label": "Written note",
+          "context": "Asynchronous written note",
+          "text": "The pilot reduced review time, but the sample is small. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "spoken",
+          "label": "Live answer",
+          "context": "Interruption-safe interview answer",
+          "text": "The pilot reduced review time. The sample is small, so run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        }
+      ],
+      "name": "Written and spoken"
+    },
+    {
+      "id": "comparison.delivery",
+      "source_facts": [
+        {
+          "id": "claim.review-time",
+          "text": "The pilot reduced review time.",
+          "type": "fact"
+        },
+        {
+          "id": "claim.sample-size",
+          "text": "The sample is small.",
+          "type": "uncertainty"
+        },
+        {
+          "id": "claim.recommendation",
+          "text": "Run a wider pilot before launch.",
+          "type": "recommendation"
+        }
+      ],
+      "manipulated_dimension": "delivery and form",
+      "permitted_changes": [
+        "cueing",
+        "qualification placement",
+        "structure"
+      ],
+      "forbidden_changes": [
+        "facts",
+        "uncertainty",
+        "authorization",
+        "confidence",
+        "recommendation"
+      ],
+      "variants": [
+        {
+          "id": "live-interview",
+          "label": "Live interview",
+          "context": "Answer may be interrupted",
+          "text": "The pilot reduced review time, but the sample is small. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "recorded-video",
+          "label": "Recorded video",
+          "context": "Editable 45-second script",
+          "text": "The pilot reduced review time. The sample is small. Run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "presentation-talking-points",
+          "label": "Presentation talking points",
+          "context": "Speaker-supported outline",
+          "text": "Result: reduced review time.\nQualification: small sample.\nRecommendation: wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        },
+        {
+          "id": "voice-note",
+          "label": "Voice note",
+          "context": "Asynchronous spoken message",
+          "text": "Quick update: the pilot reduced review time. The sample is small, so run a wider pilot before launch.",
+          "claim_ids": [
+            "claim.review-time",
+            "claim.sample-size",
+            "claim.recommendation"
+          ]
+        }
+      ],
+      "name": "Spoken delivery modes"
+    }
+  ],
+  "surfaces_deprecated": true,
+  "banned_patterns": {
+    "version": "1.0.0",
+    "about": "One list of wording that marks text as generated or staged. lint.mjs reads this list; other checkers read the same data instead of keeping copies.",
+    "applies": "Every draft, before any profile rules. A profile can add patterns; it cannot remove one.",
+    "match": "Patterns run on NFKC text with curly quotes made straight and whitespace collapsed. Every match is checked. An allow pattern cancels a match only when its own match covers that whole match.",
+    "excluded": [
+      {
+        "name": "curly quote or apostrophe",
+        "reason": "Typography. The lint normalizes quotes before it matches, so the rule stays in the finance checker."
+      }
+    ],
+    "sources": [
+      {
+        "id": "thomas-voice-lint",
+        "name": "Thomas Voice lint 1.x",
+        "note": "The four patterns in src/lint.mjs before this list existed."
+      },
+      {
+        "id": "finance-ai-profile",
+        "name": "Finance checker, AI-writing profile",
+        "note": "The rules marked for the ai profile in the private finance checker, without finance-only allow entries for named vendors."
+      },
+      {
+        "id": "humanizer-catalog",
+        "name": "Humanizer catalog",
+        "note": "The pattern catalog of the humanizer skill, as the finance checker encoded it."
+      }
+    ],
+    "patterns": [
+      {
+        "id": "banned.staged-announcement",
+        "name": "staged announcement",
+        "pattern": "here's what you need to know",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint"
+        ]
+      },
+      {
+        "id": "banned.not-just-reversal",
+        "name": "not-just reversal",
+        "pattern": "not just .{0,80}(?:,|;)\\s*(?:it's|it is)",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint",
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.at-its-core",
+        "name": "at its core",
+        "pattern": "at its core|the real question",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint"
+        ]
+      },
+      {
+        "id": "banned.game-changer",
+        "name": "game changer",
+        "pattern": "game[- ]chang\\w*",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint",
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.any-em-dash",
+        "name": "em dash",
+        "pattern": "\u2014",
+        "flags": "",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint",
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.assistant-filler",
+        "name": "assistant filler",
+        "pattern": "great question|i hope this helps|let me know if you'd like|certainly!",
+        "flags": "i",
+        "lint_id": "voice.chatbot-artifact",
+        "severity": "error",
+        "sources": [
+          "thomas-voice-lint",
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.staged-reversal",
+        "name": "staged reversal",
+        "pattern": "\\b(?:it'?s|this is|that'?s|is) not (?:just |only |about )?[^.;:]{1,60}[,;] (?:it'?s|it is|they are|we are|but)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.staged-reversal-2",
+        "name": "staged reversal",
+        "pattern": "\\bnot (?:just|only) [^.;:]{1,50}, but (?:also )?\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.staged-reversal-3",
+        "name": "staged reversal",
+        "pattern": "\\bwe [a-z]+, we do not [a-z]+\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.dramatic-dash",
+        "name": "dramatic dash",
+        "pattern": "[A-Za-z,)][ \\u00a0]\u2014[ \\u00a0][A-Za-z(]",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.three-beat-slogan",
+        "name": "three-beat slogan",
+        "pattern": "(?<![\\w,])((?:[A-Z][a-z']+(?:\\s[a-z']+){0,2}\\.\\s){2}[A-Z][a-z']+(?:\\s[a-z']+){0,2}\\.)",
+        "flags": "",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.empty-closer",
+        "name": "empty closer",
+        "pattern": "\\b(?:In short|In summary|To sum up|Bottom line|At the end of the day|Ultimately,|The takeaway|Here'?s the thing|Make no mistake)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.chatbot-phrase",
+        "name": "chatbot phrase",
+        "pattern": "\\b(?:Let me know|Happy to help|I hope this|Hope this helps|Feel free to|Great question)",
+        "flags": "i",
+        "lint_id": "voice.chatbot-artifact",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.the-answer-opener",
+        "name": "\"The answer\" opener",
+        "pattern": "(?:^|[.!?]\\s+)The answer(?: is)?:",
+        "flags": "i",
+        "lint_id": "voice.chatbot-artifact",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ],
+        "note": "Sentence-start only. The finance copy matched \"the answer\" anywhere, which flagged plain prose such as \"the log had the answer\"."
+      },
+      {
+        "id": "banned.generated-wording",
+        "name": "generated wording",
+        "pattern": "\\b(?:delve|leverag(?:e|es|ing)|robust|seamless(?:ly)?|crucial(?:ly)?|pivotal|landscape|navigat(?:e|es|ing)|unlock(?:s|ing)?|empower(?:s|ing)?|holistic|synerg(?:y|ies)|game.changer|it'?s worth noting|needless to say|significant(?:ly)?|substantial(?:ly)?)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile"
+        ]
+      },
+      {
+        "id": "banned.ai-vocabulary",
+        "name": "AI vocabulary",
+        "pattern": "\\b(?:align(?:s|ed)? with|showcas(?:e|es|ed|ing)|underscor(?:es|ed|ing)|underscore (?:the|that|how|our|its|their|a|an|this)|highlight(?:s|ed)? (?:the|that|how|our|its|their|a|an|this|why)|highlighting|foster(?:s|ed|ing)?|vibrant|testament|tapestry|interplay|intricate|intricacies|enhanc(?:e|es|ed|ing)|garner(?:s|ed|ing)?|boast(?:s|ed|ing)?|nestled|groundbreaking|renowned|breathtaking|transformative|cutting.edge|paradigm|ecosystems?|journey|realm|elevat(?:e|es|ed|ing)|streamlin(?:e|es|ed|ing)|meticulous(?:ly)?|comprehensive|seamless(?:ly)?)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ],
+        "allow": [
+          "\\bcomprehensive (?:income|loss|basis)\\b",
+          "\\benhanc(?:e|es|ed|ing) (?:credit|collateral)\\b"
+        ]
+      },
+      {
+        "id": "banned.ai-vocabulary-2",
+        "name": "AI vocabulary",
+        "pattern": "(?:^|[.!?]\\s+|\\n\\s*)Additionally\\b",
+        "flags": "",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.copula-avoidance",
+        "name": "copula avoidance: write \"is\"",
+        "pattern": "\\b(?:serv(?:es|ed|ing)?|stands?|stood|functions?|functioned) as\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ],
+        "allow": [
+          "\\b(?:serv(?:es|ed|ing)?|stands?|stood|functions?|functioned) as (?:collateral|security|guarantor|agent|trustee|lender|borrower|escrow|co-?signer|placement agent)\\b"
+        ]
+      },
+      {
+        "id": "banned.ing-tail",
+        "name": "-ing tail",
+        "pattern": ",\\s(?:highlighting|underscoring|showcasing|reflecting|ensuring|emphasizing|emphasising|fostering)\\s",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.filler-phrase",
+        "name": "filler phrase",
+        "pattern": "\\b(?:in order to|it is important to note|it should be noted|due to the fact that|at this point in time|has the ability to|in the event that)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.stacked-hedge",
+        "name": "stacked hedge",
+        "pattern": "\\b(?:could potentially|might possibly|may potentially|could possibly|might potentially)\\b",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.em-dash",
+        "name": "em dash",
+        "pattern": "[A-Za-z]\u2014|\u2014[A-Za-z]",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.en-dash-between-words",
+        "name": "en dash between words",
+        "pattern": "[A-Za-z]\\s?\u2013\\s?[A-Za-z]",
+        "flags": "i",
+        "lint_id": "voice.ai-cadence",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ],
+        "allow": [
+          "\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s?\u2013\\s?[A-Za-z]"
+        ]
+      },
+      {
+        "id": "banned.emoji",
+        "name": "emoji",
+        "pattern": "[\ud83c\udc00-\ud83e\udeff\u2600-\u27bf\u2b50\u2b55\u2705\u274c\u2728\u203c\u2049\ufe0f]",
+        "flags": "iu",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.sycophantic-phrase",
+        "name": "sycophantic phrase",
+        "pattern": "\\b(?:You'?re absolutely right|I'?d be happy to|I would be happy to)|\\b(?:Certainly|Of course|Absolutely|Great)!",
+        "flags": "i",
+        "lint_id": "voice.chatbot-artifact",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.sycophantic-phrase-2",
+        "name": "sycophantic phrase",
+        "pattern": "\\bHere(?: is|'s) an? ",
+        "flags": "",
+        "lint_id": "voice.chatbot-artifact",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      },
+      {
+        "id": "banned.exclamation-mark",
+        "name": "exclamation mark",
+        "pattern": "[A-Za-z0-9)\\]\\\"']!(?![=!])",
+        "flags": "i",
+        "lint_id": "voice.ai-writing",
+        "severity": "error",
+        "sources": [
+          "finance-ai-profile",
+          "humanizer-catalog"
+        ]
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "status": "active",
+      "job": "Share one specific observation from real work so that a competent peer recognizes it as true.",
+      "context": {
+        "medium": "written",
+        "delivery": "asynchronous",
+        "form": "post",
+        "platform": "linkedin",
+        "relationship": "public"
+      },
+      "length": {
+        "post_characters_max": 1500,
+        "post_characters_target": "900 to 1,300",
+        "paragraph_lines": "1 to 3",
+        "long_form": "When the argument needs more than 1,500 characters, use the LinkedIn article form and choose length by the argument, not by read time."
+      },
+      "required": [
+        "open with a specific observation, scene, or number, not an abstraction",
+        "assume the reader is competent; do not teach or over-explain",
+        "let the insight arrive near the end as a structural observation or a complication",
+        "use \"I\" for your own observation and \"we\" for shared work",
+        "keep humor dry and accidental: understatement, quiet contradiction, self-deprecation that keeps authority",
+        "every number and event is true, sourced, and safe to make public",
+        "a post that survives without a lesson sentence is usually right"
+      ],
+      "avoid": [
+        "hashtags, emojis, tags for reach, and calls to action",
+        "a closing question that asks for comments",
+        "a title, achievements, or years of experience used as authority",
+        "a lesson sentence, a \"key takeaway\", or a numbered framework the reader is told to apply",
+        "naming or quoting a teammate; describe the role instead",
+        "company narrative or mission language; that belongs to the company voice",
+        "motivational, hustle, or influencer register, and carousel-slide theses",
+        "confidential metrics, customer names, or internal details"
+      ],
+      "structures": [
+        {
+          "id": "observation-pause-truth",
+          "name": "Observation, pause, truth",
+          "rule": "State an observation, leave a paragraph break, then state the truth under it."
+        },
+        {
+          "id": "subtle-contrast",
+          "name": "Subtle contrast",
+          "rule": "Set two things side by side and let the difference do the work."
+        },
+        {
+          "id": "specific-to-general",
+          "name": "Specific to general",
+          "rule": "Start with one concrete event, then name how often the same thing happens elsewhere."
+        }
+      ],
+      "ingredient_mix": {
+        "note": "Relative levels on the seven-ingredient scale that the Voice Tuner uses. Personal observation goes up; company narrative goes down.",
+        "operator_empathy": 85,
+        "self_honesty": 80,
+        "technical_precision": 65,
+        "warmth_and_humor": 60,
+        "personal_connection": 50,
+        "strategic_narrative": 25,
+        "mission_gravity": 5
+      },
+      "checks": [
+        "Would this sound normal said out loud to one peer?",
+        "Is the insight earned by the observation, or asserted?",
+        "Did the draft remove the obvious takeaway?",
+        "Is the humor subtle enough to miss?",
+        "Does any sentence try to establish credibility? Rewrite it."
+      ],
+      "banned_patterns": [
+        {
+          "id": "linkedin.hashtag",
+          "pattern": "(?:^|\\s)#[A-Za-z][\\w-]*",
+          "flags": "",
+          "message": "Remove hashtags."
+        },
+        {
+          "id": "linkedin.closing-question",
+          "pattern": "\\?[\"')\\]]*\\s*(?:\\S*https?://\\S+\\s*)?$",
+          "flags": "",
+          "message": "End on the observation, not a question for the comments."
+        },
+        {
+          "id": "linkedin.credential",
+          "pattern": "\\b(?:as (?:an? |the )?(?:co-?founder|founder|ceo|coo|cfo|cto|executive|leader|operator)\\b|\\d+\\+? years (?:of experience|in (?:the |this )?\\w+)|(?:two|three|four|five|several|\\d+) decades (?:of|in)\\b|in my \\d+ years)",
+          "flags": "i",
+          "message": "Do not state a title or years of experience; let the observation carry the authority."
+        },
+        {
+          "id": "linkedin.lesson-sentence",
+          "pattern": "\\b(?:the (?:lesson|moral)(?: here)?(?: is)?:|the (?:lesson|moral) is\\b|lessons learned|key takeaways?|my takeaway|what i learned|here's what you can do)",
+          "flags": "i",
+          "message": "Cut the lesson sentence."
+        },
+        {
+          "id": "linkedin.call-to-action",
+          "pattern": "\\b(?:comment below|follow (?:me |along |for more)|dm me|like and share|link in (?:the )?comments|repost if)|\\b(?:agree|thoughts)\\?\\s*$",
+          "flags": "i",
+          "message": "Remove the call to action."
+        },
+        {
+          "id": "linkedin.hype",
+          "pattern": "\\b(?:revolutionary|thought leader(?:ship)?|(?:excited|thrilled|humbled) to (?:announce|share))\\b|\\b(?:i'm|i am|we're|we are) (?:thrilled|humbled) to\\b",
+          "flags": "i",
+          "message": "Remove hype and announcement framing."
+        }
+      ],
+      "decisions": [
+        {
+          "topic": "closing-question",
+          "sources": [
+            "archived-linkedin-transformer",
+            "voice-tuner-linkedin-mix"
+          ],
+          "decision": "No closing question. The archived skill ended every post with a discussion question; the newer tuned voice ends on the observation, and its calibration posts have none."
+        },
+        {
+          "topic": "hashtags",
+          "sources": [
+            "archived-linkedin-transformer",
+            "voice-tuner-linkedin-mix"
+          ],
+          "decision": "No hashtags and no tags for reach. The archived skill asked for three to five of each."
+        },
+        {
+          "topic": "length",
+          "sources": [
+            "archived-linkedin-transformer",
+            "voice-tuner-linkedin-mix"
+          ],
+          "decision": "At most 1,500 characters for a post, 900 to 1,300 as a target. Longer arguments use the article form. The archived skill set 1,200 to 1,500; the tuner workflow set 1,000 to 1,300 and later allowed long-form by argument shape."
+        },
+        {
+          "topic": "credentials",
+          "sources": [
+            "archived-linkedin-transformer",
+            "voice-tuner-linkedin-mix"
+          ],
+          "decision": "No title, achievements, or years of experience. The archived skill opened with the author title; the tuned voice forbids credential anchors."
+        },
+        {
+          "topic": "structure",
+          "sources": [
+            "archived-linkedin-transformer",
+            "voice-tuner-linkedin-mix"
+          ],
+          "decision": "Keep specific to general. Drop the explicit practical-advice layer and the framework the reader must apply; the insight arrives at the end instead."
+        },
+        {
+          "topic": "company-narrative",
+          "sources": [
+            "voice-tuner-linkedin-mix",
+            "company-linkedin-recipe"
+          ],
+          "decision": "Mission gravity stays low on a personal post (5 of 100). The company recipe allows more because it serves posts made for the company; those keep the company voice."
+        },
+        {
+          "topic": "posting-mechanics",
+          "sources": [
+            "archived-linkedin-transformer"
+          ],
+          "decision": "Posting days and times are not voice rules and are not part of this profile."
+        }
+      ],
+      "sources": [
+        {
+          "id": "archived-linkedin-transformer",
+          "name": "Archived LinkedIn transformer skill",
+          "role": "Tone, post structure, and quality checklist. Retired; superseded by this profile."
+        },
+        {
+          "id": "voice-tuner-linkedin-mix",
+          "name": "Voice Tuner LinkedIn mix and its tuned voice guide",
+          "role": "Ingredient mix, humor rules, structures, and the authority rule."
+        },
+        {
+          "id": "company-linkedin-recipe",
+          "name": "Company voice LinkedIn recipe",
+          "role": "The company recipe for posts made by any team member; used here only to set the personal mix apart from it."
+        }
+      ],
+      "overlay": "A private overlay can extend this profile with real specimens or named-reader rules. An overlay can only add rules or make them stricter; it never removes a public rule.",
+      "test_ids": [
+        "profile.linkedin"
+      ]
+    }
+  ]
 }
