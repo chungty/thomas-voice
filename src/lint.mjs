@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 
 export const identityPattern = /\b(?:i\s*(?:am|'m|’m)|this\s+is|speaking\s+as|my\s+name\s+is)\s+thomas(?:\s+chung)?\b|\bthomas(?:\s+chung)?\s+here\b|\bthomas would say\b/i;
-export const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|sign(?:ed|s)?|commit(?:ted|s)?|consent(?:ed|s)?)\b|\byou have my approval\b|\bgo ahead on my behalf\b/i;
+// Approve, authorize and consent always claim authority. Sign and commit claim it only with a document or "to", so "We signed our first customer" and "We committed the fix" pass.
+export const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|consent(?:ed|s)?|commit(?:ted|s)?\s+to|sign(?:ed|s)?\s+(?:off\b|(?:(?:the|this|that|an?|our|my|your)\s+)?(?:agreement|contract|nda|term\s+sheet|offer|deal|lease|order|purchase\s+order|it|papers?|documents?|loan|check|cheque|sow|msa)\b))|\byou have my approval\b|\bgo ahead on my behalf\b/i;
 
 // The banned wording and the profiles are data in voice-system.json, which is published next to this file.
 const system = JSON.parse(readFileSync(new URL('./voice-system.json', import.meta.url), 'utf8'));
@@ -47,7 +48,8 @@ export function lintDraft(text, context = {}) {
     if (!profile) failures.push({ id: 'contract.unknown-profile', severity: 'block', message: `Unknown profile: ${context.profile}` });
     else {
       const lines = normalize(text);
-      const length = [...lines].length;
+      // Count the post as LinkedIn shows it: line breaks and spaces count, so do not use the collapsed text.
+      const length = [...text.normalize('NFKC').trim()].length;
       for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
       const max = profile.length?.post_characters_max;
       if (max && length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${length} characters; the limit is ${max}. Cut it or use the article form.` });

@@ -139,3 +139,33 @@ test('LinkedIn rules see normalized text and catch common variants', () => {
   assert.equal(lintDraft('x'.repeat(1400) + '🙂'.repeat(50), { profile: 'linkedin' }).failures.some((f) => f.id === 'linkedin.length'), false, 'length counts characters, not UTF-16 units');
   assert.equal(lintDraft(body, { profile: null }).passed, true, 'a null profile means no profile');
 });
+
+test('LinkedIn length counts the real post, including line breaks and spaces', () => {
+  const paragraph = `${'Short line of text. '.repeat(5).trim()}\n\n`;
+  let post = '';
+  while ([...post].length < 1590) post += paragraph;
+  post = [...post].slice(0, 1590).join('');
+  assert.equal([...post].length, 1590);
+  const failure = lintDraft(post, { profile: 'linkedin' }).failures.find((f) => f.id === 'linkedin.length');
+  assert.ok(failure, 'a 1,590-character post is over the 1,500 limit');
+  assert.match(failure.message, /1590 characters/);
+});
+
+test('authorization claims are blocked, but factual business events pass', () => {
+  for (const text of [
+    'We signed our first utility customer in March.',
+    'We signed two new partners this quarter.',
+    'We committed the fix on Tuesday.',
+    'The board approved the budget in June.',
+  ]) {
+    const r = lintDraft(text);
+    assert.equal(r.failures.some((f) => f.id === 'boundary.authorization-claim'), false, `${text} ${JSON.stringify(r.failures)}`);
+  }
+  for (const text of [
+    'We signed the contract.',
+    'I signed off on the budget.',
+    'Thomas committed to the deadline.',
+    'I approve the invoice.',
+    'We have authorized the payment.',
+  ]) assert.ok(lintDraft(text).failures.some((f) => f.id === 'boundary.authorization-claim'), text);
+});

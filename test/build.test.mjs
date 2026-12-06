@@ -118,3 +118,13 @@ test('the LinkedIn profile is published to people and to agents', async () => {
   assert.match(llms, /## Profiles/);
   assert.match(llms, /linkedin/);
 });
+
+test('the canonical origin is the production Vercel address', async () => {
+  const manifest = JSON.parse(await readFile(new URL('dist/machine/manifest.json', root), 'utf8'));
+  const llms = await readFile(new URL('dist/llms.txt', root), 'utf8');
+  const schema = JSON.parse(await readFile(new URL('dist/machine/schema.json', root), 'utf8'));
+  assert.equal(manifest.canonical_origin, 'https://thomas-voice.vercel.app');
+  assert.match(llms, /Canonical entrypoint: https:\/\/thomas-voice\.vercel\.app\/machine\/manifest\.json/);
+  assert.equal(schema.$id, 'https://thomas-voice.vercel.app/machine/schema.json');
+  for (const name of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(await readFile(new URL(`dist/${name}`, root), 'utf8'), /voice\.chungty\.dev/);
+});

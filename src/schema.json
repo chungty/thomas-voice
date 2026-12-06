@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://voice.chungty.dev/machine/schema.json",
+  "$id": "https://thomas-voice.vercel.app/machine/schema.json",
   "title": "Thomas Voice v2 request and response contract",
   "oneOf": [
     {
