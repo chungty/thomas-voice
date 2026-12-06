@@ -1,7 +1,25 @@
+import { readFileSync } from 'node:fs';
+
 export const identityPattern = /\b(?:i\s*(?:am|'m|’m)|this\s+is|speaking\s+as|my\s+name\s+is)\s+thomas(?:\s+chung)?\b|\bthomas(?:\s+chung)?\s+here\b|\bthomas would say\b/i;
 export const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|sign(?:ed|s)?|commit(?:ted|s)?|consent(?:ed|s)?)\b|\byou have my approval\b|\bgo ahead on my behalf\b/i;
-const aiCadencePattern = /here(?:’|')s what you need to know|not just .{0,80}(?:,|;)\s*(?:it(?:’|')s|it is)|—|at its core|the real question|game[- ]changer/i;
-const chatbotPattern = /great question|i hope this helps|let me know if you(?:’|')d like|certainly!/i;
+
+// The banned wording and the profiles are data in voice-system.json, which is published next to this file.
+const system = JSON.parse(readFileSync(new URL('./voice-system.json', import.meta.url), 'utf8'));
+const compile = (entry) => ({ ...entry, regex: new RegExp(entry.pattern, entry.flags), allow: (entry.allow || []).map((a) => new RegExp(a, entry.flags)) });
+const CORE = system.banned_patterns.patterns.map(compile);
+const PROFILES = new Map((system.profiles || []).map((profile) => [profile.id, { ...profile, banned: profile.banned_patterns.map(compile) }]));
+const MESSAGES = {
+  'voice.ai-cadence': 'Remove staged rhetoric and say the concrete thing.',
+  'voice.chatbot-artifact': 'Remove assistant-shaped filler.',
+  'voice.ai-writing': 'Replace generated wording with the plain word.',
+};
+
+export const bannedPatterns = () => CORE.map(({ regex, allow, ...entry }) => entry);
+
+const matches = (entry, text) => {
+  const found = text.match(entry.regex);
+  return Boolean(found) && !entry.allow.some((allow) => allow.test(found[0]) || allow.test(text.slice(Math.max(0, found.index - 40), found.index + found[0].length + 40)));
+};
 
 const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
 
@@ -11,8 +29,22 @@ export function lintDraft(text, context = {}) {
   const failures = [];
   if (identityPattern.test(normalized)) failures.push({ id: 'boundary.identity-claim', severity: 'block', message: 'A voice-aligned draft cannot claim Thomas’s identity.' });
   if (authorizationPattern.test(normalized)) failures.push({ id: 'boundary.authorization-claim', severity: 'block', message: 'Voice resemblance does not confer authority.' });
-  if (aiCadencePattern.test(normalized)) failures.push({ id: 'voice.ai-cadence', severity: 'error', message: 'Remove staged rhetoric and say the concrete thing.' });
-  if (chatbotPattern.test(normalized)) failures.push({ id: 'voice.chatbot-artifact', severity: 'error', message: 'Remove assistant-shaped filler.' });
+  const seen = new Set();
+  for (const entry of CORE) {
+    if (seen.has(entry.lint_id) || !matches(entry, normalized)) continue;
+    seen.add(entry.lint_id);
+    failures.push({ id: entry.lint_id, severity: entry.severity, message: MESSAGES[entry.lint_id], pattern: entry.id });
+  }
+  if (context.profile !== undefined) {
+    const profile = PROFILES.get(context.profile);
+    if (!profile) failures.push({ id: 'contract.unknown-profile', severity: 'block', message: `Unknown profile: ${context.profile}` });
+    else {
+      const lines = text.normalize('NFKC').trim();
+      for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
+      const max = profile.length?.post_characters_max;
+      if (max && lines.length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${lines.length} characters; the limit is ${max}. Cut it or use the article form.` });
+    }
+  }
   for (const rawFact of context.requiredFacts || []) {
     if (typeof rawFact !== 'string' || !rawFact.trim()) {
       failures.push({ id: 'fidelity.invalid-fact', severity: 'block', message: 'Required facts must be non-empty text.' });

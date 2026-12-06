@@ -99,3 +99,22 @@ test('release notes preset is published to people and to agents', async () => {
   assert.ok(schema.$defs.request.properties.compatibility_preset.enum.includes('release-notes'));
   assert.match(llms, /all ten compatibility presets/);
 });
+
+test('every relative import of a published module is itself published', async () => {
+  for (const name of ['resolver.mjs', 'lint.mjs']) {
+    const text = await readFile(new URL(`dist/machine/${name}`, root), 'utf8');
+    for (const [, path] of text.matchAll(/from '(\.\/[^']+)'/g)) await readFile(new URL(`dist/machine/${path.slice(2)}`, root), 'utf8');
+    for (const [, path] of text.matchAll(/new URL\('(\.\/[^']+)'/g)) await readFile(new URL(`dist/machine/${path.slice(2)}`, root), 'utf8');
+  }
+  const manifest = JSON.parse(await readFile(new URL('dist/machine/manifest.json', root), 'utf8'));
+  assert.equal(manifest.resources.lint, '/machine/lint.mjs');
+});
+
+test('the LinkedIn profile is published to people and to agents', async () => {
+  const page = await readFile(new URL('dist/profiles/index.html', root), 'utf8');
+  const llms = await readFile(new URL('dist/llms-full.txt', root), 'utf8');
+  assert.match(page, /<h2>LinkedIn<\/h2>/);
+  assert.match(page, /hashtag/i);
+  assert.match(llms, /## Profiles/);
+  assert.match(llms, /linkedin/);
+});
