@@ -85,3 +85,17 @@ test('specimens render canonical claim text rather than object coercion', async 
   assert.match(html, /Canonical source/);
   assert.match(html, /synthetic/i);
 });
+
+test('release notes preset is published to people and to agents', async () => {
+  const contextPage = await readFile(new URL('dist/context/index.html', root), 'utf8');
+  const specimensPage = await readFile(new URL('dist/specimens/index.html', root), 'utf8');
+  const machine = JSON.parse(await readFile(new URL('dist/machine/voice-system.json', root), 'utf8'));
+  const schema = JSON.parse(await readFile(new URL('dist/machine/schema.json', root), 'utf8'));
+  const llms = await readFile(new URL('dist/llms-full.txt', root), 'utf8');
+  assert.match(contextPage, /Release notes/);
+  assert.match(specimensPage, /Week of September 28, 2026/);
+  assert.ok(machine.surfaces.some((surface) => surface.id === 'release-notes'));
+  assert.ok(machine.compatibility_presets.some((preset) => preset.id === 'release-notes'));
+  assert.ok(schema.$defs.request.properties.compatibility_preset.enum.includes('release-notes'));
+  assert.match(llms, /all ten compatibility presets/);
+});

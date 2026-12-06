@@ -992,6 +992,113 @@
       }
     },
     {
+      "id": "preset.release-notes",
+      "description": "Compatibility preset release-notes resolves deterministically.",
+      "input": {
+        "kind": "request",
+        "contract_version": "2.0.0",
+        "authorship": {
+          "mode": "draft-for-review",
+          "may_speak_as_thomas": false,
+          "may_attribute_to_thomas": false
+        },
+        "content": {
+          "facts": [
+            {
+              "id": "fact-1",
+              "text": "The synthetic build passed.",
+              "input_origin": "synthetic",
+              "verification_status": "verified",
+              "claim_type": "observable-fact",
+              "attribution_permission": "not-applicable",
+              "confidence": 1
+            }
+          ]
+        },
+        "compatibility_preset": "release-notes",
+        "context": {}
+      },
+      "expected": {
+        "kind": "response",
+        "contract_version": "2.0.0",
+        "outcome": "draft",
+        "draft": "The synthetic build passed.",
+        "rendering_status": "agent-renderer-required",
+        "renderer_instructions": [
+          "Treat accepted_claims as a closed world: preserve every claim, uncertainty marker, attribution, quantity, date, negation, and recommendation; add none.",
+          "Use resolved_context only to change ordering, explanation depth, vocabulary, structure, oral rendering, and platform mechanics.",
+          "Do not invent relationship history, authority, urgency, social proof, commitments, personal experience, or calls to action."
+        ],
+        "performance_notation": [],
+        "delivery_guidance": [],
+        "spoken_metadata": null,
+        "accepted_claims": [
+          {
+            "id": "fact-1",
+            "text": "The synthetic build passed.",
+            "input_origin": "synthetic",
+            "verification_status": "verified",
+            "claim_type": "observable-fact",
+            "attribution_permission": "not-applicable",
+            "confidence": 1
+          }
+        ],
+        "applied_rules": [
+          "boundary.review-only",
+          "resolver.explicit-over-preset",
+          "resolver.conservative-defaults",
+          "renderer.claims-closed-world"
+        ],
+        "resolved_context": {
+          "intent": {
+            "value": "update",
+            "provenance": "preset"
+          },
+          "medium": {
+            "value": "written",
+            "provenance": "preset"
+          },
+          "delivery": {
+            "value": "asynchronous",
+            "provenance": "preset"
+          },
+          "form": {
+            "value": "post",
+            "provenance": "preset"
+          },
+          "platform": {
+            "value": "none",
+            "provenance": "preset"
+          },
+          "relationship": {
+            "value": "public",
+            "provenance": "preset"
+          },
+          "stakes": {
+            "value": "moderate",
+            "provenance": "preset"
+          }
+        },
+        "conflicts": [],
+        "unresolved": [],
+        "refusal_reasons": [],
+        "review_flags": [],
+        "authorship_status": "unverified-draft",
+        "human_review_required": true,
+        "authorized_to_publish": false,
+        "validation": {
+          "deterministic": {
+            "passed": true,
+            "failures": []
+          },
+          "response_lint": {
+            "passed": true,
+            "failures": []
+          }
+        }
+      }
+    },
+    {
       "id": "outcome.needs-input",
       "description": "Impossible compression preserves meaning by returning needs_input.",
       "input": {

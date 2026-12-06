@@ -15,6 +15,7 @@ export const PRESETS=Object.freeze({
   'long-form':{intent:'inform',medium:'written',delivery:'asynchronous',form:'article',platform:'none',relationship:'public',stakes:'moderate'},
   'sensitive-note':{intent:'inform',medium:'written',delivery:'asynchronous',form:'message',platform:'none',relationship:'unknown',stakes:'high'},
   'agent-handoff':{intent:'update',medium:'written',delivery:'asynchronous',form:'message',platform:'none',relationship:'unknown',stakes:'moderate'},
+  'release-notes':{intent:'update',medium:'written',delivery:'asynchronous',form:'post',platform:'none',relationship:'public',stakes:'moderate'},
   'neutral-public':{intent:'inform',medium:'written',delivery:'asynchronous',form:'message',platform:'none',relationship:'unknown',stakes:'moderate'}
 });
 

@@ -67,3 +67,8 @@ test('resolver rejects reversed spoken rate ranges',()=>{
  assert.equal(result.outcome,'needs_input');
  assert.ok(result.unresolved.some(x=>x.id==='spoken.invalid-rate-range'));
 });
+
+test('release-notes is an accepted compatibility preset', async () => {
+  const validate = new Ajv2020({ strict: true, allErrors: true }).compile(await load('src/schema.json'));
+  assert.equal(validate({ ...request, compatibility_preset: 'release-notes', context: {} }), true, JSON.stringify(validate.errors));
+});

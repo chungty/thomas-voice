@@ -11,8 +11,8 @@ const request = (overrides={}) => ({kind:'request',contract_version:'2.0.0',cont
 
 const semanticContext = response => Object.fromEntries(Object.entries(response.resolved_context).map(([key,entry])=>[key,entry.value]));
 
-test('all nine presets equal their explicit expansion', () => {
-  assert.equal(Object.keys(PRESETS).length, 9);
+test('all ten presets equal their explicit expansion', () => {
+  assert.equal(Object.keys(PRESETS).length, 10);
   for (const [id, expansion] of Object.entries(PRESETS)) {
     const preset = resolve(request({compatibility_preset:id,context:{}}));
     const explicit = resolve(request({context:expansion}));
@@ -134,7 +134,7 @@ test('all conformance fixtures are schema-valid and match full expected response
   const schema=await load('src/schema.json');
   const validate=new Ajv2020({strict:true,allErrors:true}).compile(schema);
   const suite=await load('src/conformance.json');
-  assert.equal(suite.fixtures.filter(x=>x.id.startsWith('preset.')).length,9);
+  assert.equal(suite.fixtures.filter(x=>x.id.startsWith('preset.')).length,10);
   assert.deepEqual(new Set(suite.fixtures.map(x=>x.expected.outcome)),new Set(['draft','needs_input','refused']));
   for(const fixture of suite.fixtures){
     assert.equal(validate(fixture.input),true,`${fixture.id} input: ${JSON.stringify(validate.errors)}`);
