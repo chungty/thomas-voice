@@ -16,12 +16,19 @@ const MESSAGES = {
 
 export const bannedPatterns = () => CORE.map(({ regex, allow, ...entry }) => entry);
 
+// True when some match of the pattern is not covered by a match of an allow pattern.
 const matches = (entry, text) => {
-  const found = text.match(entry.regex);
-  return Boolean(found) && !entry.allow.some((allow) => allow.test(found[0]) || allow.test(text.slice(Math.max(0, found.index - 40), found.index + found[0].length + 40)));
+  const global = new RegExp(entry.regex.source, entry.regex.flags.includes('g') ? entry.regex.flags : `${entry.regex.flags}g`);
+  const allowed = entry.allow.flatMap((allow) => [...text.matchAll(new RegExp(allow.source, `${allow.flags.replace('g', '')}g`))].map((m) => [m.index, m.index + m[0].length]));
+  for (const m of text.matchAll(global)) {
+    const start = m.index, end = m.index + m[0].length;
+    if (!allowed.some(([a, b]) => a <= start && end <= b)) return true;
+    if (m[0].length === 0) global.lastIndex += 1;
+  }
+  return false;
 };
 
-const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+const normalize = (value) => value.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
 export function lintDraft(text, context = {}) {
   if (typeof text !== 'string') return { passed: false, failures: [{ id: 'contract.invalid-draft', severity: 'block', message: 'Draft must be text.' }] };
@@ -35,14 +42,15 @@ export function lintDraft(text, context = {}) {
     seen.add(entry.lint_id);
     failures.push({ id: entry.lint_id, severity: entry.severity, message: MESSAGES[entry.lint_id], pattern: entry.id });
   }
-  if (context.profile !== undefined) {
+  if (context.profile !== undefined && context.profile !== null) {
     const profile = PROFILES.get(context.profile);
     if (!profile) failures.push({ id: 'contract.unknown-profile', severity: 'block', message: `Unknown profile: ${context.profile}` });
     else {
-      const lines = text.normalize('NFKC').trim();
+      const lines = normalize(text);
+      const length = [...lines].length;
       for (const entry of profile.banned) if (matches(entry, lines)) failures.push({ id: entry.id, severity: 'error', message: entry.message });
       const max = profile.length?.post_characters_max;
-      if (max && lines.length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${lines.length} characters; the limit is ${max}. Cut it or use the article form.` });
+      if (max && length > max) failures.push({ id: `${profile.id}.length`, severity: 'error', message: `Post is ${length} characters; the limit is ${max}. Cut it or use the article form.` });
     }
   }
   for (const rawFact of context.requiredFacts || []) {

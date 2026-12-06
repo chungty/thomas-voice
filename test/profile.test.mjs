@@ -107,3 +107,35 @@ test('"the answer" in plain prose is not a chatbot phrase, but a sentence-start 
   assert.equal(lintDraft('The log had the answer the whole time.').passed, true);
   assert.ok(lintDraft('Good point. The answer: ship it.').failures.some((f) => f.id === 'voice.chatbot-artifact'));
 });
+
+test('an allow pattern cancels only the match it covers, and every match is checked', () => {
+  for (const text of [
+    'Other comprehensive income rose. Our rollout plan showcases the vendor journey.',
+    'The vendor showcased a tool. Enhanced credit terms apply.',
+    'The firm serves as agent. The new hire serves as a mascot for the cause.',
+    'Crucially, the build passed.',
+    'The line runs North–South.',
+    'Shipped ✔ today.',
+  ]) assert.equal(lintDraft(text).passed, false, text);
+  assert.equal(lintDraft('Other comprehensive income rose 4%.').passed, true);
+  assert.equal(lintDraft('The bank serves as agent for the loan.').passed, true);
+});
+
+test('LinkedIn rules see normalized text and catch common variants', () => {
+  const body = 'A team spent two weeks on a dashboard that four people opened.\n\nThe usage log had the answer the whole time.';
+  for (const [tail, id] of [
+    ['\n\nHere’s what you can do next time.', 'linkedin.lesson-sentence'],
+    ['\n\nKey\ntakeaway: look first.', 'linkedin.lesson-sentence'],
+    ['\n\nWhat would you do?\nhttps://example.com/post', 'linkedin.closing-question'],
+    ['\n\nHe asked, “Why?”', 'linkedin.closing-question'],
+    ['\n\nAs CEO of a startup, I see this.', 'linkedin.credential'],
+    ['\n\nI have 20 years in the field.', 'linkedin.credential'],
+    ['\n\nTwo decades in energy taught me this.', 'linkedin.credential'],
+  ]) assert.ok(lintDraft(body + tail, { profile: 'linkedin' }).failures.some((f) => f.id === id), `${id}: ${tail}`);
+  for (const tail of ['\n\nThe lesson plan for new hires changed.', '\n\nThe crew was thrilled to see it work.', '\n\nTheir thoughts? Mostly cost. The rest was noise.']) {
+    const r = lintDraft(body + tail, { profile: 'linkedin' });
+    assert.equal(r.passed, true, `${tail}: ${JSON.stringify(r.failures)}`);
+  }
+  assert.equal(lintDraft('x'.repeat(1400) + '🙂'.repeat(50), { profile: 'linkedin' }).failures.some((f) => f.id === 'linkedin.length'), false, 'length counts characters, not UTF-16 units');
+  assert.equal(lintDraft(body, { profile: null }).passed, true, 'a null profile means no profile');
+});
