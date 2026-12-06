@@ -3097,7 +3097,7 @@
         },
         {
           "id": "linkedin.closing-question",
-          "pattern": "\\?[\"')\\]]*\\s*(?:\\S*https?://\\S+\\s*)?$",
+          "pattern": "\\?[\"')\\]]*\\s*(?:(?:\\S*https?://\\S+|#[A-Za-z][\\w-]*)\\s*)*$",
           "flags": "",
           "message": "End on the observation, not a question for the comments."
         },
