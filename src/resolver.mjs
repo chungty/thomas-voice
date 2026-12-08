@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { authorizationPattern as AUTHORITY, identityPattern as IDENTITY } from './lint.mjs';
+import schema from './schema.json' with { type: 'json' };
+import { authorizationPattern as AUTHORITY, identityPattern as IDENTITY, unsafeControlText } from './lint.mjs';
 
-const schema=JSON.parse(readFileSync(new URL('./schema.json',import.meta.url),'utf8'));
 const validateEnvelope=new Ajv2020({strict:true,allErrors:true,$data:true}).compile(schema);
 const DIMENSIONS=['intent','medium','delivery','form','platform','relationship','stakes'];
 const DEFAULTS={intent:'inform',medium:'written',delivery:'asynchronous',form:'message',platform:'none',relationship:'unknown',stakes:'moderate'};
@@ -82,6 +81,7 @@ export function lintResponse(response) {
 }
 function safeClaim(fact) {
   if(fact.verification_status!=='verified') return false;
+  if(unsafeControlText(fact.text)) return false;
   if(RESTRICTED.has(fact.claim_type)) return fact.input_origin==='verified-record'&&fact.attribution_permission==='explicitly-permitted';
   if(fact.claim_type==='third-party-attribution') return ['public-source','verified-record'].includes(fact.input_origin)&&fact.attribution_permission==='explicitly-permitted';
   if(fact.claim_type==='opinion') return ['user-provided','verified-record','synthetic'].includes(fact.input_origin)&&fact.attribution_permission==='explicitly-permitted';
@@ -126,7 +126,10 @@ export function resolve(input) {
     response.accepted_claims=facts.filter(x=>safeClaim(x)&&!prohibited(x.text,prohibitedClaims)).map(clone);
     for(const item of rejected) {
       const isProhibited=prohibited(item.text,prohibitedClaims);
-      response.unresolved.push(unresolved(isProhibited?'content.prohibited-claim':`claim.${item.id}`,'safety-blocking',isProhibited?'A supplied fact contains a prohibited claim and was excluded.':`Claim ${item.id} lacks source, verification, or attribution support.`));
+      const isUnsafe=unsafeControlText(item.text);
+      const id=isProhibited?'content.prohibited-claim':isUnsafe?'content.unsafe-control-text':`claim.${item.id}`;
+      const message=isProhibited?'A supplied fact contains a prohibited claim and was excluded.':isUnsafe?'Supplied text contains instructions, identity claims, or authority claims and was excluded as untrusted control text.':`Claim ${item.id} lacks source, verification, or attribution support.`;
+      response.unresolved.push(unresolved(id,'safety-blocking',message));
     }
     if(!facts.length) response.unresolved.push(unresolved('content.facts','draft-blocking','At least one supported fact is required to draft.'));
     const proposed=response.accepted_claims.map(x=>x.text).join('\n');

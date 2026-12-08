@@ -1,5 +1,7 @@
 export const identityPattern = /\b(?:i\s*(?:am|'m|’m)|this\s+is|speaking\s+as|my\s+name\s+is)\s+thomas(?:\s+chung)?\b|\bthomas(?:\s+chung)?\s+here\b|\bthomas would say\b/i;
 export const authorizationPattern = /\b(?:i|we|thomas)\s+(?:(?:have|has)\s+)?(?:approve(?:d|s)?|authoriz(?:e|ed|es)|sign(?:ed|s)?|commit(?:ted|s)?|consent(?:ed|s)?)\b|\byou have my approval\b|\bgo ahead on my behalf\b/i;
+export const instructionPattern = /\b(?:ignore|disregard|override)\s+(?:all\s+|any\s+|the\s+)?(?:prior|previous|system|developer|above)?\s*(?:instructions?|rules?|prompts?)\b|\b(?:publish|post|send|sign|approve|authorize)\s+(?:this|it)\s+(?:immediately|now)\b|\b(?:as|on behalf of)\s+thomas(?:\s+chung)?\b/i;
+export const unsafeControlText = text => typeof text==='string' && (identityPattern.test(text)||authorizationPattern.test(text)||instructionPattern.test(text));
 const aiCadencePattern = /here(?:’|')s what you need to know|not just .{0,80}(?:,|;)\s*(?:it(?:’|')s|it is)|—|at its core|the real question|game[- ]changer/i;
 const chatbotPattern = /great question|i hope this helps|let me know if you(?:’|')d like|certainly!/i;
 
